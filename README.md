@@ -56,7 +56,7 @@ The website is at / and the inventory is at /admin.
 - src/lib/analytics.js - inventory value, sales summaries, best sellers and report helpers
 - src/hooks/useStore.js - React hooks that subscribe to the data store
 - src/components - shared UI and public website components
-- src/pages - public pages (home, shop, product, about, contact)
+- src/pages - public pages (home, shop, product, order, about, contact)
 - src/admin - inventory layout, forms and pages
 
 ## Switching to Supabase
