@@ -56,3 +56,22 @@ The website is at / and the inventory is at /admin.
 - src/components - shared UI and public website components
 - src/pages - public pages (home, shop, product, about, contact)
 - src/admin - inventory layout, forms and pages
+
+## Switching to Supabase
+
+Components never touch localStorage directly. They use the hooks in src/hooks/useStore.js and the functions exported by src/lib/db.js (getProducts, addProduct, updateProduct, deleteProduct, recordSale, recordRestock, ...).
+
+To move to Supabase:
+
+1. Create the tables (products with a variants JSON column, sales, restocks).
+2. Reimplement the exported functions in src/lib/db.js with Supabase queries.
+3. Keep the same function signatures and the UI keeps working.
+4. Replace the admin PIN check with Supabase Auth.
+
+## Brand
+
+- Colors: ink #111111, gold #D9963A, cream #FAF7F2
+- WhatsApp / Phone: +250 781 175 223
+- Location: Kigali, Rwanda
+
+Built as a demo. All prices are in Rwandan francs (RWF).
