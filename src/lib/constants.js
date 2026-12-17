@@ -10,3 +10,5 @@ export const BRAND = {
   address: 'Kigali City Centre, KN 4 Ave, Kigali',
   hours: 'Monday – Saturday · 9:00 – 19:00',
 };
+
+export const CATEGORIES = ['Jeans', 'Tops', 'Shirts', 'Dresses', 'Bags', 'Thrift'];
