@@ -69,7 +69,38 @@ export default function HistoryPage() {
           </div>
         </section>
       ) : (
-        <div />
+        <section className="mt-6 overflow-hidden rounded-2xl border border-ink/10 bg-white/70 p-5">
+          <h2 className="font-display text-xl">Restocks</h2>
+          <div className="mt-3 overflow-x-auto">
+            <table className="w-full min-w-[560px] text-left text-sm">
+              <thead className="border-b border-ink/10 text-[10px] uppercase tracking-[0.2em] text-ink/40">
+                <tr>
+                  <th className="py-2 pr-3 font-medium">Product</th>
+                  <th className="py-2 pr-3 font-medium">Date</th>
+                  <th className="py-2 pr-3 font-medium">Qty</th>
+                  <th className="py-2 pr-3 font-medium">Unit cost</th>
+                  <th className="py-2 font-medium">Total</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-ink/5">
+                {restocks.map((restock) => (
+                  <tr key={restock.id}>
+                    <td className="py-3 pr-3">
+                      <p className="font-medium">{restock.productName}</p>
+                      <p className="text-xs text-ink/40">
+                        {restock.size} · {restock.color}
+                      </p>
+                    </td>
+                    <td className="py-3 pr-3 text-xs text-ink/50">{formatDateTime(restock.createdAt)}</td>
+                    <td className="py-3 pr-3">+{restock.qty}</td>
+                    <td className="py-3 pr-3">{formatRWF(restock.unitCost)}</td>
+                    <td className="py-3">{formatRWF(restock.totalCost)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
       )}
     </div>
   );
