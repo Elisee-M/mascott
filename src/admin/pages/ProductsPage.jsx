@@ -42,7 +42,25 @@ export default function ProductsPage() {
       </div>
 
       <div className="mt-6">
-        <div className="overflow-hidden rounded-2xl border border-ink/10 bg-white/70">
+        {filtered.length === 0 ? (
+          <EmptyState
+            title={products.length ? 'No products match your search' : 'Your rack is empty'}
+            message={
+              products.length
+                ? 'Try another keyword, or clear the search.'
+                : 'Add your first piece and it will appear on the website instantly.'
+            }
+            action={
+              <Link
+                to="/admin/products/new"
+                className="rounded-full bg-ink px-5 py-2.5 text-xs font-medium uppercase tracking-wider text-cream"
+              >
+                Add a product
+              </Link>
+            }
+          />
+        ) : (
+          <div className="overflow-hidden rounded-2xl border border-ink/10 bg-white/70">
           <table className="w-full text-left text-sm">
             <thead className="hidden border-b border-ink/10 text-[10px] uppercase tracking-[0.2em] text-ink/40 sm:table-header-group">
               <tr>
@@ -82,7 +100,8 @@ export default function ProductsPage() {
               ))}
             </tbody>
           </table>
-        </div>
+          </div>
+        )}
       </div>
     </div>
   );
