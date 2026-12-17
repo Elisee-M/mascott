@@ -36,7 +36,9 @@ export default function ShopPage() {
             Clothing, thrift finds and accessories - all in one place.
           </p>
         </div>
-        {/* shop:count */}
+        <p className="text-xs uppercase tracking-[0.2em] text-ink/40">
+          {filtered.length} {filtered.length === 1 ? 'piece' : 'pieces'}
+        </p>
       </div>
 
       <div className="mt-8 flex flex-col gap-4 rounded-2xl border border-ink/10 bg-white/60 p-4 sm:p-5">
@@ -45,7 +47,20 @@ export default function ShopPage() {
       </div>
 
       <div className="mt-8">
-        {/* shop:grid */}
+        <ProductGrid
+          products={filtered}
+          emptyTitle="No pieces match your search"
+          emptyMessage="Try a different keyword or category - or browse everything."
+          action={
+            <button
+              type="button"
+              onClick={() => setParams({}, { replace: true })}
+              className="rounded-full bg-ink px-5 py-2.5 text-xs font-medium uppercase tracking-wider text-cream transition hover:bg-gold hover:text-ink"
+            >
+              Clear filters
+            </button>
+          }
+        />
       </div>
     </div>
   );
