@@ -49,3 +49,23 @@ export function salesInRange(sales, days) {
   from.setDate(from.getDate() - (days - 1));
   return sales.filter((sale) => new Date(sale.createdAt) >= from);
 }
+
+export function bestSellers(sales, limit = 5) {
+  const map = new Map();
+  sales.forEach((sale) => {
+    const entry = map.get(sale.productId) || {
+      productId: sale.productId,
+      name: sale.productName,
+      units: 0,
+      revenue: 0,
+      profit: 0,
+    };
+    entry.units += sale.qty;
+    entry.revenue += sale.total;
+    entry.profit += sale.profit;
+    map.set(sale.productId, entry);
+  });
+  return [...map.values()]
+    .sort((a, b) => b.units - a.units || b.revenue - a.revenue)
+    .slice(0, limit);
+}
