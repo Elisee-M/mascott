@@ -61,3 +61,19 @@ SEED_PRODUCTS.push({
     ['L', 'Black', 2],
   ]),
 });
+
+SEED_PRODUCTS.push({
+  id: 'p4',
+  name: 'Silk-Blend Blouse',
+  category: 'Tops',
+  description: 'Silky blouse with a relaxed drape. Dress it up or keep it easy.',
+  price: 18000,
+  buyPrice: 6000,
+  images: ['https://images.unsplash.com/photo-1564257631407-4deb1f99d992?auto=format&fit=crop&w=900&q=80'],
+  featured: false,
+  createdAt: '2026-11-08T11:45:00.000Z',
+  variants: variantsFor('p4', [
+    ['S', 'Cream', 1],
+    ['M', 'Cream', 0],
+  ]),
+});
