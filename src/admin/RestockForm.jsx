@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useProducts } from '../hooks/useStore';
 import Field, { inputClass } from './Field';
+import { variantLabel } from '../lib/catalog';
 
 export default function RestockForm() {
   const products = useProducts();
@@ -37,7 +38,21 @@ export default function RestockForm() {
             ))}
           </select>
         </Field>
-        {/* restock:variant */}
+        <Field label="Size & color" hint={product ? undefined : 'Pick a product first.'}>
+          <select
+            value={variantId}
+            onChange={(event) => setVariantId(event.target.value)}
+            disabled={!product}
+            className={inputClass}
+          >
+            <option value="">Choose a size and color...</option>
+            {(product ? product.variants : []).map((item) => (
+              <option key={item.id} value={item.id}>
+                {variantLabel(item)} · {item.stock} in stock
+              </option>
+            ))}
+          </select>
+        </Field>
         {/* restock:qty */}
         {/* restock:note */}
         {/* restock:actions */}
