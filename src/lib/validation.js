@@ -17,5 +17,28 @@ export function validateProduct(values) {
     errors.buyPrice = 'Buying price is usually below the selling price.';
   }
 
+  if (!Array.isArray(values.variants) || values.variants.length === 0) {
+    errors.variants = 'Add at least one size and color.';
+  } else {
+    const seen = new Set();
+    for (const variant of values.variants) {
+      if (!String(variant.size).trim() || !String(variant.color).trim()) {
+        errors.variants = 'Every variant needs a size and a color.';
+        break;
+      }
+      const key = (variant.size.trim() + '|' + variant.color.trim()).toLowerCase();
+      if (seen.has(key)) {
+        errors.variants = 'Each size and color combination must be unique.';
+        break;
+      }
+      seen.add(key);
+      const stock = Number(variant.stock);
+      if (!Number.isFinite(stock) || stock < 0) {
+        errors.variants = 'Stock cannot be negative.';
+        break;
+      }
+    }
+  }
+
   return errors;
 }
