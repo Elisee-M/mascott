@@ -31,3 +31,7 @@ export const COLOR_PRESETS = [
   'Green',
   'Multi',
 ];
+
+export const LOW_STOCK_THRESHOLD = 2;
+export const ADMIN_PIN = '1234';
+export const ADMIN_SESSION_KEY = 'mascott-admin-session';
