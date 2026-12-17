@@ -46,3 +46,13 @@ The website is at / and the inventory is at /admin.
 - Seed data: 12 products, 5 sales and 2 restocks
 - Images uploaded in the admin are compressed and stored as data URLs
 - Reset the demo from the dashboard, or clear the localStorage key "mascott-store:v1"
+
+## Project structure
+
+- src/lib/db.js - all data access and persistence (the only file that touches localStorage)
+- src/lib/seed.js - the 12 seeded products plus demo sales and restocks
+- src/lib/analytics.js - inventory value, sales summaries, best sellers and report helpers
+- src/hooks/useStore.js - React hooks that subscribe to the data store
+- src/components - shared UI and public website components
+- src/pages - public pages (home, shop, product, about, contact)
+- src/admin - inventory layout, forms and pages
