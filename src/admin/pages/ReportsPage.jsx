@@ -30,6 +30,8 @@ export default function ReportsPage() {
   const sellers = bestSellers(rangeSales, 5);
   const categories = categoryBreakdown(rangeSales);
   const maxCategory = categories.length ? categories[0].revenue : 0;
+  const daily = salesByDay(rangeSales, activeRange.days === 0 ? 14 : Math.min(activeRange.days, 14));
+  const maxDay = Math.max(...daily.map((day) => day.total), 1);
 
   return (
     <div>
@@ -124,7 +126,36 @@ export default function ReportsPage() {
                 ))}
               </ul>
             </section>
-            {/* reports:chart */}
+            <section className="rounded-2xl border border-ink/10 bg-white/70 p-5">
+              <div className="flex items-center justify-between">
+                <h2 className="font-display text-xl">Daily revenue</h2>
+                <span className="text-xs text-ink/40">Last {daily.length} days</span>
+              </div>
+              <div className="mt-5 flex h-36 items-end gap-2">
+                {daily.map((day) => (
+                  <div
+                    key={day.date.toISOString()}
+                    className="flex h-full flex-1 items-end"
+                    title={formatRWF(day.total)}
+                  >
+                    <div
+                      className="w-full rounded-t-md bg-ink/15 transition hover:bg-gold"
+                      style={{ height: Math.max(4, Math.round((day.total / maxDay) * 100)) + '%' }}
+                    />
+                  </div>
+                ))}
+              </div>
+              <div className="mt-2 flex gap-2">
+                {daily.map((day) => (
+                  <span
+                    key={day.date.toISOString()}
+                    className="flex-1 text-center text-[9px] uppercase tracking-wider text-ink/35"
+                  >
+                    {day.label}
+                  </span>
+                ))}
+              </div>
+            </section>
           </div>
         </div>
       )}
