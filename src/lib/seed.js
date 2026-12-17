@@ -27,3 +27,20 @@ SEED_PRODUCTS.push({
     ['34', 'Black', 1],
   ]),
 });
+
+SEED_PRODUCTS.push({
+  id: 'p2',
+  name: 'High-Waist Mom Jeans',
+  category: 'Jeans',
+  description: 'Flattering high-waist jeans in a light wash. A Kigali weekend staple.',
+  price: 24000,
+  buyPrice: 8000,
+  images: ['https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=900&q=80'],
+  featured: false,
+  createdAt: '2026-11-04T10:30:00.000Z',
+  variants: variantsFor('p2', [
+    ['28', 'Light Blue', 2],
+    ['30', 'Light Blue', 2],
+    ['32', 'Light Blue', 0],
+  ]),
+});
