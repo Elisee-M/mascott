@@ -1,8 +1,11 @@
 import { Link } from 'react-router-dom';
 import ProductImage from '../ui/ProductImage';
 import { formatRWF } from '../../lib/utils';
+import { isSoldOut } from '../../lib/catalog';
 
 export default function ProductCard({ product }) {
+  const soldOut = isSoldOut(product);
+
   return (
     <Link to={'/product/' + product.id} className="group block">
       <div className="relative aspect-[3/4] overflow-hidden rounded-2xl bg-sand">
@@ -11,8 +14,14 @@ export default function ProductCard({ product }) {
           alt={product.name}
           className="transition duration-500 group-hover:scale-105"
         />
-        <span className="absolute left-3 top-3 rounded-full bg-cream/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-widest text-ink">
-          {product.category}
+        <span
+          className={
+            soldOut
+              ? 'absolute left-3 top-3 rounded-full bg-ink px-3 py-1 text-[10px] font-semibold uppercase tracking-widest text-cream'
+              : 'absolute left-3 top-3 rounded-full bg-cream/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-widest text-ink'
+          }
+        >
+          {soldOut ? 'Sold Out' : product.category}
         </span>
       </div>
       <div className="mt-3 flex items-start justify-between gap-3">
