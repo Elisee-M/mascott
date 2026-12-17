@@ -49,3 +49,32 @@ export function createId(prefix = 'id') {
   const random = Math.random().toString(36).slice(2, 7);
   return [prefix, Date.now().toString(36), random].join('-');
 }
+
+function toMoney(value, fallback = 0) {
+  const amount = Number(value);
+  return Number.isFinite(amount) && amount >= 0 ? Math.round(amount) : fallback;
+}
+
+export function normalizeProduct(input) {
+  const variants = (Array.isArray(input.variants) ? input.variants : [])
+    .filter((variant) => variant && (variant.size || variant.color))
+    .map((variant) => ({
+      id: variant.id || createId('variant'),
+      size: String(variant.size || 'One Size').trim(),
+      color: String(variant.color || 'Default').trim(),
+      stock: Math.max(0, Math.floor(Number(variant.stock) || 0)),
+    }));
+
+  return {
+    id: input.id || createId('product'),
+    name: String(input.name || 'Untitled product').trim(),
+    category: input.category || 'Thrift',
+    description: String(input.description || '').trim(),
+    price: toMoney(input.price),
+    buyPrice: toMoney(input.buyPrice),
+    images: Array.isArray(input.images) ? input.images.filter(Boolean) : [],
+    featured: Boolean(input.featured),
+    createdAt: input.createdAt || new Date().toISOString(),
+    variants,
+  };
+}
