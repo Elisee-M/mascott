@@ -94,3 +94,20 @@ SEED_PRODUCTS.push({
     ['XL', 'Multi', 1],
   ]),
 });
+
+SEED_PRODUCTS.push({
+  id: 'p6',
+  name: 'Classic Oxford Shirt',
+  category: 'Shirts',
+  description: 'Crisp Oxford shirt, perfect for work or a smart-casual look.',
+  price: 16000,
+  buyPrice: 5000,
+  images: ['https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=900&q=80'],
+  featured: false,
+  createdAt: '2026-11-12T14:05:00.000Z',
+  variants: variantsFor('p6', [
+    ['S', 'Blue', 3],
+    ['M', 'Blue', 2],
+    ['L', 'White', 1],
+  ]),
+});
