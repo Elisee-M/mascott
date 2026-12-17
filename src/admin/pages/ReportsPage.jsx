@@ -32,7 +32,22 @@ export default function ReportsPage() {
         title="Reports"
         description="Revenue, profit and best sellers for the period you choose."
       />
-      {/* reports:ranges */}
+      <div className="mt-6 flex flex-wrap gap-2">
+        {ranges.map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            onClick={() => setRange(item.id)}
+            className={
+              range === item.id
+                ? 'rounded-full border border-ink bg-ink px-4 py-2 text-xs font-medium uppercase tracking-wider text-cream'
+                : 'rounded-full border border-ink/15 px-4 py-2 text-xs font-medium uppercase tracking-wider text-ink/60 transition hover:border-ink/40 hover:text-ink'
+            }
+          >
+            {item.label}
+          </button>
+        ))}
+      </div>
       {/* reports:body */}
     </div>
   );
