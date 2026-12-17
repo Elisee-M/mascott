@@ -140,3 +140,48 @@ export function adjustStock(productId, variantId, delta) {
   commit({ ...state, products });
   return nextStock;
 }
+
+export function recordSale({ productId, variantId, qty = 1, customer = '', note = '' }) {
+  const product = getProduct(productId);
+  if (!product) throw new Error('Please choose a product');
+  const variant = product.variants.find((item) => item.id === variantId);
+  if (!variant) throw new Error('Please choose a size and color');
+
+  const quantity = Math.floor(Number(qty));
+  if (!Number.isFinite(quantity) || quantity < 1) throw new Error('Quantity must be at least 1');
+  if (quantity > variant.stock) {
+    throw new Error('Only ' + variant.stock + ' left for ' + variant.size + ' · ' + variant.color);
+  }
+
+  const products = state.products.map((item) => {
+    if (item.id !== productId) return item;
+    return {
+      ...item,
+      variants: item.variants.map((v) =>
+        v.id === variantId ? { ...v, stock: v.stock - quantity } : v,
+      ),
+    };
+  });
+
+  const sale = {
+    id: createId('sale'),
+    productId,
+    variantId,
+    productName: product.name,
+    category: product.category,
+    size: variant.size,
+    color: variant.color,
+    qty: quantity,
+    unitPrice: product.price,
+    unitCost: product.buyPrice,
+    total: product.price * quantity,
+    cost: product.buyPrice * quantity,
+    profit: (product.price - product.buyPrice) * quantity,
+    customer: customer.trim(),
+    note: note.trim(),
+    createdAt: new Date().toISOString(),
+  };
+
+  commit({ ...state, products, sales: [sale, ...state.sales] });
+  return sale;
+}
