@@ -77,3 +77,20 @@ SEED_PRODUCTS.push({
     ['M', 'Cream', 0],
   ]),
 });
+
+SEED_PRODUCTS.push({
+  id: 'p5',
+  name: 'Ankara Print Shirt',
+  category: 'Shirts',
+  description: 'Handpicked Ankara shirt with a bold print. Each piece is one of a kind.',
+  price: 22000,
+  buyPrice: 7000,
+  images: ['https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=900&q=80'],
+  featured: false,
+  createdAt: '2026-11-10T09:20:00.000Z',
+  variants: variantsFor('p5', [
+    ['M', 'Multi', 2],
+    ['L', 'Multi', 2],
+    ['XL', 'Multi', 1],
+  ]),
+});
