@@ -11,6 +11,7 @@ import {
 } from '../../lib/analytics';
 import { formatRWF } from '../../lib/utils';
 import PageHeader from '../PageHeader';
+import StatCard from '../StatCard';
 
 const ranges = [
   { id: 'today', label: 'Today', days: 1 },
@@ -24,6 +25,8 @@ export default function ReportsPage() {
   const [range, setRange] = useState('7');
   const activeRange = ranges.find((item) => item.id === range) || ranges[1];
   const rangeSales = salesInRange(sales, activeRange.days);
+  const summary = summarizeSales(rangeSales);
+  const margin = summary.revenue > 0 ? Math.round((summary.profit / summary.revenue) * 100) : 0;
 
   return (
     <div>
@@ -65,6 +68,12 @@ export default function ReportsPage() {
         </div>
       ) : (
         <div className="mt-6 space-y-6">
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <StatCard label="Revenue" value={formatRWF(summary.revenue)} hint={summary.count + ' sales'} tone="gold" />
+            <StatCard label="Profit" value={formatRWF(summary.profit)} hint={'Cost ' + formatRWF(summary.cost)} tone="dark" />
+            <StatCard label="Units sold" value={summary.units} hint="Across all sizes" />
+            <StatCard label="Margin" value={margin + '%'} hint="Profit / revenue" />
+          </div>
           {/* reports:body-inner */}
         </div>
       )}
