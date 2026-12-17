@@ -2,6 +2,7 @@ import { useState } from 'react';
 import PageHeader from '../PageHeader';
 import { useRestocks, useSales } from '../../hooks/useStore';
 import { cx, formatDateTime, formatRWF } from '../../lib/utils';
+import SearchInput from '../../components/public/SearchInput';
 
 const tabs = [
   { id: 'sales', label: 'Sales' },
@@ -12,6 +13,12 @@ export default function HistoryPage() {
   const sales = useSales();
   const restocks = useRestocks();
   const [tab, setTab] = useState('sales');
+  const [query, setQuery] = useState('');
+  const term = query.trim().toLowerCase();
+  const filteredSales = sales.filter((sale) => !term || sale.productName.toLowerCase().includes(term));
+  const filteredRestocks = restocks.filter(
+    (restock) => !term || restock.productName.toLowerCase().includes(term),
+  );
 
   return (
     <div>
@@ -35,6 +42,10 @@ export default function HistoryPage() {
         ))}
       </div>
 
+      <div className="mt-4 max-w-md">
+        <SearchInput value={query} onChange={setQuery} placeholder="Search by product..." />
+      </div>
+
       {tab === 'sales' ? (
         <section className="mt-6 overflow-hidden rounded-2xl border border-ink/10 bg-white/70 p-5">
           <h2 className="font-display text-xl">Sales</h2>
@@ -50,7 +61,7 @@ export default function HistoryPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-ink/5">
-                {sales.map((sale) => (
+                {filteredSales.map((sale) => (
                   <tr key={sale.id}>
                     <td className="py-3 pr-3">
                       <p className="font-medium">{sale.productName}</p>
@@ -83,7 +94,7 @@ export default function HistoryPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-ink/5">
-                {restocks.map((restock) => (
+                {filteredRestocks.map((restock) => (
                   <tr key={restock.id}>
                     <td className="py-3 pr-3">
                       <p className="font-medium">{restock.productName}</p>
