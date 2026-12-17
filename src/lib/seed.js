@@ -170,3 +170,19 @@ SEED_PRODUCTS.push({
   createdAt: '2026-11-20T13:30:00.000Z',
   variants: variantsFor('p10', [['One Size', 'Black', 2]]),
 });
+
+SEED_PRODUCTS.push({
+  id: 'p11',
+  name: 'Thrifted Denim Jacket',
+  category: 'Thrift',
+  description: 'Broken-in denim jacket sourced from our thrift rack. One of a kind.',
+  price: 25000,
+  buyPrice: 8000,
+  images: ['https://images.unsplash.com/photo-1551537482-f2075a1d41f2?auto=format&fit=crop&w=900&q=80'],
+  featured: true,
+  createdAt: '2026-11-22T09:50:00.000Z',
+  variants: variantsFor('p11', [
+    ['M', 'Denim', 2],
+    ['L', 'Denim', 1],
+  ]),
+});
