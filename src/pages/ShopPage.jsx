@@ -17,7 +17,12 @@ export default function ShopPage() {
     setParams(next, { replace: true });
   }
 
-  const filtered = products;
+  const term = query.trim().toLowerCase();
+  const filtered = products.filter(
+    (product) =>
+      !term ||
+      [product.name, product.category, product.description].join(' ').toLowerCase().includes(term),
+  );
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
