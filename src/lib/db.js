@@ -224,3 +224,7 @@ export function recordRestock({ productId, variantId, qty = 1, unitCost = 0, not
   commit({ ...state, products, restocks: [restock, ...state.restocks] });
   return restock;
 }
+
+export function resetDemoData() {
+  commit(seedState());
+}
