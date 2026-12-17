@@ -46,7 +46,7 @@ export default function RestockForm() {
       <h2 className="font-display text-xl">Add stock</h2>
       <p className="mt-1 text-xs text-ink/40">Restock a size and color when new pieces arrive.</p>
       <div className="mt-4 space-y-4">
-        <Field label="Product">
+        <Field label="Product" error={errors.product}>
           <select
             value={productId}
             onChange={(event) => {
@@ -65,7 +65,7 @@ export default function RestockForm() {
             ))}
           </select>
         </Field>
-        <Field label="Size & color" hint={product ? undefined : 'Pick a product first.'}>
+        <Field label="Size & color" error={errors.variant} hint={product ? undefined : 'Pick a product first.'}>
           <select
             value={variantId}
             onChange={(event) => setVariantId(event.target.value)}
@@ -112,6 +112,7 @@ export default function RestockForm() {
           <span className="text-ink/50">Total cost</span>
           <span className="font-medium">{formatRWF((Number(unitCost) || 0) * (Number(qty) || 0))}</span>
         </div>
+        {errors.form && <p className="text-sm text-red-600">{errors.form}</p>}
         {success && <p className="text-sm text-emerald-700">{success}</p>}
         <button
           type="submit"
