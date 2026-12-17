@@ -82,7 +82,31 @@ export default function DashboardPage() {
             )}
           </ul>
         </section>
-        {/* dashboard:recent */}
+        <section className="rounded-2xl border border-ink/10 bg-white/70 p-5">
+          <div className="flex items-center justify-between">
+            <h2 className="font-display text-xl">Recent sales</h2>
+            <Link to="/admin/history" className="text-xs underline decoration-gold decoration-2 underline-offset-4">
+              History
+            </Link>
+          </div>
+          <ul className="mt-3 divide-y divide-ink/5">
+            {recent.length === 0 ? (
+              <li className="py-6 text-center text-sm text-ink/40">No sales yet - record your first one.</li>
+            ) : (
+              recent.map((sale) => (
+                <li key={sale.id} className="flex items-center justify-between gap-3 py-3 text-sm">
+                  <div>
+                    <p className="font-medium">{sale.productName}</p>
+                    <p className="text-xs text-ink/40">
+                      {sale.size} · {sale.color} · qty {sale.qty}
+                    </p>
+                  </div>
+                  <span className="font-medium">{formatRWF(sale.total)}</span>
+                </li>
+              ))
+            )}
+          </ul>
+        </section>
       </div>
       {/* dashboard:actions */}
     </div>
