@@ -48,7 +48,26 @@ export default function ReportsPage() {
           </button>
         ))}
       </div>
-      {/* reports:body */}
+      {rangeSales.length === 0 ? (
+        <div className="mt-6">
+          <EmptyState
+            title="No sales in this period"
+            message="Try a wider date range, or record a sale to see your numbers grow."
+            action={
+              <Link
+                to="/admin/sales"
+                className="rounded-full bg-ink px-5 py-2.5 text-xs font-medium uppercase tracking-wider text-cream"
+              >
+                Record a sale
+              </Link>
+            }
+          />
+        </div>
+      ) : (
+        <div className="mt-6 space-y-6">
+          {/* reports:body-inner */}
+        </div>
+      )}
     </div>
   );
 }
