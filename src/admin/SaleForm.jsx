@@ -14,6 +14,10 @@ export default function SaleForm() {
 
   const product = products.find((item) => item.id === productId) || null;
   const variant = product ? product.variants.find((item) => item.id === variantId) || null : null;
+  const quantity = Number(qty) || 0;
+  const total = product ? product.price * quantity : 0;
+  const available = variant ? variant.stock : 0;
+  const overStock = quantity > available;
 
   return (
     <form className="rounded-2xl border border-ink/10 bg-white/70 p-5 sm:p-6">
@@ -80,7 +84,16 @@ export default function SaleForm() {
             />
           </Field>
         </div>
-        {/* sale:total */}
+        <div className="rounded-xl bg-sand/60 p-4 text-sm">
+          <div className="flex justify-between">
+            <span className="text-ink/50">Unit price</span>
+            <span>{formatRWF(product ? product.price : 0)}</span>
+          </div>
+          <div className="mt-1 flex justify-between font-medium">
+            <span>Total</span>
+            <span>{formatRWF(total)}</span>
+          </div>
+        </div>
         {/* sale:actions */}
       </div>
     </form>
