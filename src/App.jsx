@@ -7,6 +7,9 @@ import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
 import NotFoundPage from './pages/NotFoundPage';
 import AdminLoginPage from './admin/pages/AdminLoginPage';
+import AdminGate from './admin/AdminGate';
+import AdminLayout from './admin/AdminLayout';
+import DashboardPage from './admin/pages/DashboardPage';
 
 export default function App() {
   return (
@@ -20,6 +23,16 @@ export default function App() {
         <Route path="*" element={<NotFoundPage />} />
       </Route>
       <Route path="/admin/login" element={<AdminLoginPage />} />
+      <Route
+        path="/admin"
+        element={
+          <AdminGate>
+            <AdminLayout />
+          </AdminGate>
+        }
+      >
+        <Route index element={<DashboardPage />} />
+      </Route>
     </Routes>
   );
 }
