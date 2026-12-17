@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { BRAND } from '../../lib/constants';
+import { BRAND, CATEGORIES } from '../../lib/constants';
 import Logo from '../ui/Logo';
 
 export default function Footer() {
@@ -14,6 +14,23 @@ export default function Footer() {
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-cream/50">
             Curated clothing, thrift finds and accessories in the heart of Kigali, Rwanda.
           </p>
+        </div>
+        <div>
+          <h3 className="text-xs font-semibold uppercase tracking-[0.25em] text-gold">Explore</h3>
+          <ul className="mt-4 space-y-2 text-sm text-cream/60">
+            <li>
+              <Link className="transition hover:text-gold" to="/shop">
+                Shop all
+              </Link>
+            </li>
+            {CATEGORIES.map((category) => (
+              <li key={category}>
+                <Link className="transition hover:text-gold" to={'/shop?category=' + category}>
+                  {category}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </footer>
