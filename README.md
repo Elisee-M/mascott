@@ -39,3 +39,10 @@ Requirements: Node.js 20 or newer.
 - Preview the build: npm run preview
 
 The website is at / and the inventory is at /admin.
+
+## Demo access
+
+- Admin: /admin · PIN 1234
+- Seed data: 12 products, 5 sales and 2 restocks
+- Images uploaded in the admin are compressed and stored as data URLs
+- Reset the demo from the dashboard, or clear the localStorage key "mascott-store:v1"
