@@ -42,7 +42,15 @@ export default function Navbar() {
             Shop Now
           </Link>
         </div>
-        {/* nav:toggle */}
+        <button
+          type="button"
+          onClick={() => setOpen((value) => !value)}
+          className="flex h-10 w-10 items-center justify-center rounded-full border border-ink/10 md:hidden"
+          aria-label="Toggle menu"
+          aria-expanded={open}
+        >
+          <span className="text-lg leading-none">{open ? '×' : '☰'}</span>
+        </button>
       </div>
       {/* nav:mobile */}
     </header>
