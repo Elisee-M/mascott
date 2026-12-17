@@ -15,6 +15,7 @@ import ProductFormPage from './admin/pages/ProductFormPage';
 import SalesPage from './admin/pages/SalesPage';
 import RestockPage from './admin/pages/RestockPage';
 import HistoryPage from './admin/pages/HistoryPage';
+import ReportsPage from './admin/pages/ReportsPage';
 
 export default function App() {
   return (
@@ -43,6 +44,7 @@ export default function App() {
         <Route path="sales" element={<SalesPage />} />
         <Route path="restock" element={<RestockPage />} />
         <Route path="history" element={<HistoryPage />} />
+        <Route path="reports" element={<ReportsPage />} />
       </Route>
     </Routes>
   );
