@@ -100,3 +100,20 @@ export function addProduct(input) {
   commit({ ...state, products: [product, ...state.products] });
   return product;
 }
+
+export function updateProduct(id, patch) {
+  let updated = null;
+  const products = state.products.map((product) => {
+    if (product.id !== id) return product;
+    updated = normalizeProduct({
+      ...product,
+      ...patch,
+      id: product.id,
+      createdAt: product.createdAt,
+    });
+    return updated;
+  });
+  if (!updated) throw new Error('Product not found');
+  commit({ ...state, products });
+  return updated;
+}
