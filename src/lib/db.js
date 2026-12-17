@@ -234,3 +234,12 @@ export function isAdminAuthed() {
   if (typeof window === 'undefined') return false;
   return window.sessionStorage.getItem(ADMIN_SESSION_KEY) === 'yes';
 }
+
+export function signInAdmin(pin) {
+  if (String(pin).trim() !== ADMIN_PIN) throw new Error('Wrong PIN');
+  window.sessionStorage.setItem(ADMIN_SESSION_KEY, 'yes');
+}
+
+export function signOutAdmin() {
+  window.sessionStorage.removeItem(ADMIN_SESSION_KEY);
+}
