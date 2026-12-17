@@ -3,6 +3,7 @@ import { useProducts } from '../hooks/useStore';
 import { formatRWF } from '../lib/utils';
 import { variantLabel } from '../lib/catalog';
 import Field, { inputClass } from './Field';
+import { recordSale } from '../lib/db';
 
 export default function SaleForm() {
   const products = useProducts();
@@ -18,9 +19,27 @@ export default function SaleForm() {
   const total = product ? product.price * quantity : 0;
   const available = variant ? variant.stock : 0;
   const overStock = quantity > available;
+  const [error, setError] = useState('');
+  const [success, setSuccess] = useState('');
+
+  function handleSubmit(event) {
+    event.preventDefault();
+    setError('');
+    setSuccess('');
+    try {
+      const sale = recordSale({ productId, variantId, qty: quantity, customer, note });
+      setSuccess('Sale recorded: ' + sale.productName + ' · ' + formatRWF(sale.total));
+      setVariantId('');
+      setQty('1');
+      setCustomer('');
+      setNote('');
+    } catch (err) {
+      setError(err.message);
+    }
+  }
 
   return (
-    <form className="rounded-2xl border border-ink/10 bg-white/70 p-5 sm:p-6">
+    <form onSubmit={handleSubmit} className="rounded-2xl border border-ink/10 bg-white/70 p-5 sm:p-6">
       <h2 className="font-display text-xl">New sale</h2>
       <p className="mt-1 text-xs text-ink/40">Stock is reduced automatically when you save.</p>
       <div className="mt-4 space-y-4">
@@ -97,7 +116,15 @@ export default function SaleForm() {
             <span>{formatRWF(total)}</span>
           </div>
         </div>
-        {/* sale:actions */}
+        {error && <p className="text-sm text-red-600">{error}</p>}
+        {success && <p className="text-sm text-emerald-700">{success}</p>}
+        <button
+          type="submit"
+          disabled={!product || !variant || overStock || quantity < 1}
+          className="w-full rounded-full bg-ink px-5 py-3 text-sm font-medium text-cream transition hover:bg-gold hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
+        >
+          Record sale
+        </button>
       </div>
     </form>
   );
