@@ -117,3 +117,7 @@ export function updateProduct(id, patch) {
   commit({ ...state, products });
   return updated;
 }
+
+export function deleteProduct(id) {
+  commit({ ...state, products: state.products.filter((product) => product.id !== id) });
+}
