@@ -7,6 +7,8 @@ import { totalStock } from '../../lib/catalog';
 import { formatRWF } from '../../lib/utils';
 import ProductImage from '../../components/ui/ProductImage';
 import PageHeader from '../PageHeader';
+import ConfirmDialog from '../ConfirmDialog';
+import { deleteProduct } from '../../lib/db';
 
 export default function ProductsPage() {
   const products = useProducts();
@@ -103,6 +105,22 @@ export default function ProductsPage() {
           </div>
         )}
       </div>
+
+      <ConfirmDialog
+        open={Boolean(pendingDelete)}
+        title="Delete product?"
+        message={
+          pendingDelete
+            ? 'This will permanently remove "' + pendingDelete.name + '" from the store. Past sales stay in history.'
+            : ''
+        }
+        onCancel={() => setPendingDelete(null)}
+        onConfirm={() => {
+          if (!pendingDelete) return;
+          deleteProduct(pendingDelete.id);
+          setPendingDelete(null);
+        }}
+      />
     </div>
   );
 }
