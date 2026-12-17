@@ -48,7 +48,42 @@ export default function DashboardPage() {
         <StatCard label="Low stock" value={lowStock.length} hint="Variants with 2 or fewer" />
       </div>
 
-      {/* dashboard:panels */}
+      <div className="grid gap-6 lg:grid-cols-2">
+        <section className="rounded-2xl border border-ink/10 bg-white/70 p-5">
+          <div className="flex items-center justify-between">
+            <h2 className="font-display text-xl">Low stock alerts</h2>
+            <Link to="/admin/restock" className="text-xs underline decoration-gold decoration-2 underline-offset-4">
+              Restock
+            </Link>
+          </div>
+          <ul className="mt-3 divide-y divide-ink/5">
+            {lowStock.length === 0 ? (
+              <li className="py-6 text-center text-sm text-ink/40">Everything is well stocked.</li>
+            ) : (
+              lowStock.slice(0, 6).map(({ product, variant }) => (
+                <li key={variant.id} className="flex items-center justify-between gap-3 py-3 text-sm">
+                  <div>
+                    <p className="font-medium">{product.name}</p>
+                    <p className="text-xs text-ink/40">
+                      {variant.size} · {variant.color}
+                    </p>
+                  </div>
+                  <span
+                    className={
+                      variant.stock === 0
+                        ? 'rounded-full bg-red-100 px-2.5 py-1 text-xs text-red-700'
+                        : 'rounded-full bg-amber-100 px-2.5 py-1 text-xs text-amber-700'
+                    }
+                  >
+                    {variant.stock} left
+                  </span>
+                </li>
+              ))
+            )}
+          </ul>
+        </section>
+        {/* dashboard:recent */}
+      </div>
       {/* dashboard:actions */}
     </div>
   );
