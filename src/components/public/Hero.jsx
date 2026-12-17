@@ -1,3 +1,6 @@
+import { Link } from 'react-router-dom';
+import WhatsAppButton from '../ui/WhatsAppButton';
+
 export default function Hero() {
   return (
     <section className="relative overflow-hidden bg-ink text-cream">
@@ -13,7 +16,21 @@ export default function Hero() {
             Handpicked jeans, tops, dresses and thrift treasures. New pieces land every week -
             come find your next favourite.
           </p>
-          {/* hero:cta */}
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <Link
+              to="/shop"
+              className="inline-flex items-center justify-center rounded-full bg-gold px-6 py-3 text-sm font-semibold text-ink transition hover:bg-cream"
+            >
+              Shop Now
+            </Link>
+            <WhatsAppButton
+              variant="light"
+              message="Hi MASCOTT Store! I would like to know more about your pieces."
+            >
+              Order on WhatsApp
+            </WhatsAppButton>
+          </div>
+          {/* hero:stats */}
         </div>
         {/* hero:image */}
       </div>
