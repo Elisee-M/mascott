@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import ProductImage from '../ui/ProductImage';
+import { formatRWF } from '../../lib/utils';
 
 export default function ProductCard({ product }) {
   return (
@@ -18,7 +19,7 @@ export default function ProductCard({ product }) {
         <h3 className="text-sm font-medium leading-snug transition group-hover:text-gold">
           {product.name}
         </h3>
-        {/* card:price */}
+        <p className="whitespace-nowrap text-sm font-semibold">{formatRWF(product.price)}</p>
       </div>
       {/* card:stock */}
     </Link>
