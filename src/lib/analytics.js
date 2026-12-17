@@ -1,3 +1,4 @@
+import { LOW_STOCK_THRESHOLD } from './constants';
 import { totalStock } from './catalog';
 
 export function inventoryValue(products) {
@@ -29,4 +30,14 @@ export function summarizeSales(sales) {
 export function salesOnDay(sales, date = new Date()) {
   const day = date.toDateString();
   return sales.filter((sale) => new Date(sale.createdAt).toDateString() === day);
+}
+
+export function lowStockVariants(products, threshold = LOW_STOCK_THRESHOLD) {
+  return products
+    .flatMap((product) =>
+      product.variants
+        .filter((variant) => variant.stock <= threshold)
+        .map((variant) => ({ product, variant })),
+    )
+    .sort((a, b) => a.variant.stock - b.variant.stock);
 }
