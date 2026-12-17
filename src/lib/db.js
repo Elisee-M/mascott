@@ -1,3 +1,4 @@
+import { ADMIN_PIN, ADMIN_SESSION_KEY } from './constants';
 import { seedState } from './seed';
 
 const STORAGE_KEY = 'mascott-store:v1';
