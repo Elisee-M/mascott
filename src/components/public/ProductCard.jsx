@@ -10,7 +10,9 @@ export default function ProductCard({ product }) {
           alt={product.name}
           className="transition duration-500 group-hover:scale-105"
         />
-        {/* card:badge */}
+        <span className="absolute left-3 top-3 rounded-full bg-cream/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-widest text-ink">
+          {product.category}
+        </span>
       </div>
       <div className="mt-3 flex items-start justify-between gap-3">
         <h3 className="text-sm font-medium leading-snug transition group-hover:text-gold">
