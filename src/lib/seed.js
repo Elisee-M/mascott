@@ -128,3 +128,19 @@ SEED_PRODUCTS.push({
     ['L', 'Multi', 1],
   ]),
 });
+
+SEED_PRODUCTS.push({
+  id: 'p8',
+  name: 'Satin Slip Dress',
+  category: 'Dresses',
+  description: 'Bias-cut satin slip dress in timeless black. Minimal and elegant.',
+  price: 30000,
+  buyPrice: 10000,
+  images: ['https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=900&q=80'],
+  featured: false,
+  createdAt: '2026-11-16T16:40:00.000Z',
+  variants: variantsFor('p8', [
+    ['S', 'Black', 0],
+    ['M', 'Black', 0],
+  ]),
+});
