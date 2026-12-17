@@ -35,3 +35,12 @@ function commit(nextState) {
   }
   listeners.forEach((listener) => listener());
 }
+
+export function subscribe(listener) {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
+
+export function getSnapshot() {
+  return state;
+}
