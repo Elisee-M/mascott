@@ -111,3 +111,20 @@ SEED_PRODUCTS.push({
     ['L', 'White', 1],
   ]),
 });
+
+SEED_PRODUCTS.push({
+  id: 'p7',
+  name: 'Floral Summer Dress',
+  category: 'Dresses',
+  description: 'Breezy floral dress for sunny days and long lunches.',
+  price: 26000,
+  buyPrice: 8500,
+  images: ['https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=900&q=80'],
+  featured: true,
+  createdAt: '2026-11-14T12:00:00.000Z',
+  variants: variantsFor('p7', [
+    ['S', 'Multi', 2],
+    ['M', 'Multi', 3],
+    ['L', 'Multi', 1],
+  ]),
+});
