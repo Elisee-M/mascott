@@ -12,6 +12,7 @@ import AdminLayout from './admin/AdminLayout';
 import DashboardPage from './admin/pages/DashboardPage';
 import ProductsPage from './admin/pages/ProductsPage';
 import ProductFormPage from './admin/pages/ProductFormPage';
+import SalesPage from './admin/pages/SalesPage';
 
 export default function App() {
   return (
@@ -37,6 +38,7 @@ export default function App() {
         <Route path="products" element={<ProductsPage />} />
         <Route path="products/new" element={<ProductFormPage mode="new" />} />
         <Route path="products/:id/edit" element={<ProductFormPage mode="edit" />} />
+        <Route path="sales" element={<SalesPage />} />
       </Route>
     </Routes>
   );
