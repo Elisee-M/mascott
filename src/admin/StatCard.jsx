@@ -17,7 +17,7 @@ export default function StatCard({ label, value, hint, tone = 'default' }) {
       >
         {label}
       </p>
-      <p className="mt-2 font-display text-2xl sm:text-3xl">{value}</p>
+      <p className="mt-2 break-words font-display text-2xl leading-tight sm:text-3xl">{value}</p>
       {hint && (
         <p
           className={cx(
