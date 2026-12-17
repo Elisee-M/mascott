@@ -70,6 +70,11 @@ export default function HistoryPage() {
       {tab === 'sales' ? (
         <section className="mt-6 overflow-hidden rounded-2xl border border-ink/10 bg-white/70 p-5">
           <h2 className="font-display text-xl">Sales</h2>
+          {filteredSales.length === 0 ? (
+            <p className="mt-3 rounded-xl border border-dashed border-ink/15 py-8 text-center text-sm text-ink/40">
+              No sales match this search yet.
+            </p>
+          ) : (
           <div className="mt-3 overflow-x-auto">
             <table className="w-full min-w-[560px] text-left text-sm">
               <thead className="border-b border-ink/10 text-[10px] uppercase tracking-[0.2em] text-ink/40">
@@ -99,6 +104,7 @@ export default function HistoryPage() {
               </tbody>
             </table>
           </div>
+          )}
         </section>
       ) : (
         <section className="mt-6 overflow-hidden rounded-2xl border border-ink/10 bg-white/70 p-5">
