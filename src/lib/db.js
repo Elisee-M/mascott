@@ -121,3 +121,22 @@ export function updateProduct(id, patch) {
 export function deleteProduct(id) {
   commit({ ...state, products: state.products.filter((product) => product.id !== id) });
 }
+
+export function adjustStock(productId, variantId, delta) {
+  const product = getProduct(productId);
+  if (!product) throw new Error('Product not found');
+  const variant = product.variants.find((item) => item.id === variantId);
+  if (!variant) throw new Error('Size and color not found');
+  const nextStock = variant.stock + delta;
+  if (nextStock < 0) throw new Error('Not enough stock');
+
+  const products = state.products.map((item) => {
+    if (item.id !== productId) return item;
+    return {
+      ...item,
+      variants: item.variants.map((v) => (v.id === variantId ? { ...v, stock: nextStock } : v)),
+    };
+  });
+  commit({ ...state, products });
+  return nextStock;
+}
