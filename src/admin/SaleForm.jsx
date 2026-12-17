@@ -89,6 +89,9 @@ export default function SaleForm() {
             <span className="text-ink/50">Unit price</span>
             <span>{formatRWF(product ? product.price : 0)}</span>
           </div>
+          {overStock && variant && (
+            <p className="mt-1 text-xs text-red-600">Only {available} available in this size and color.</p>
+          )}
           <div className="mt-1 flex justify-between font-medium">
             <span>Total</span>
             <span>{formatRWF(total)}</span>
