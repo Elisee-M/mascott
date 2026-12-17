@@ -1,10 +1,15 @@
 import { Link } from 'react-router-dom';
+import ProductImage from '../ui/ProductImage';
 
 export default function ProductCard({ product }) {
   return (
     <Link to={'/product/' + product.id} className="group block">
       <div className="relative aspect-[3/4] overflow-hidden rounded-2xl bg-sand">
-        {/* card:image */}
+        <ProductImage
+          src={product.images[0]}
+          alt={product.name}
+          className="transition duration-500 group-hover:scale-105"
+        />
         {/* card:badge */}
       </div>
       <div className="mt-3 flex items-start justify-between gap-3">
