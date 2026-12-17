@@ -12,3 +12,16 @@ export function inventoryValue(products) {
     { cost: 0, retail: 0 },
   );
 }
+
+export function summarizeSales(sales) {
+  return sales.reduce(
+    (summary, sale) => ({
+      revenue: summary.revenue + sale.total,
+      cost: summary.cost + sale.cost,
+      profit: summary.profit + sale.profit,
+      units: summary.units + sale.qty,
+      count: summary.count + 1,
+    }),
+    { revenue: 0, cost: 0, profit: 0, units: 0, count: 0 },
+  );
+}
