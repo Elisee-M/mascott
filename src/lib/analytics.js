@@ -81,3 +81,22 @@ export function categoryBreakdown(sales) {
   });
   return [...map.values()].sort((a, b) => b.revenue - a.revenue);
 }
+
+export function salesByDay(sales, days = 7) {
+  const result = [];
+  for (let offset = days - 1; offset >= 0; offset -= 1) {
+    const date = new Date();
+    date.setHours(0, 0, 0, 0);
+    date.setDate(date.getDate() - offset);
+    const key = date.toDateString();
+    const total = sales
+      .filter((sale) => new Date(sale.createdAt).toDateString() === key)
+      .reduce((sum, sale) => sum + sale.total, 0);
+    result.push({
+      date,
+      total,
+      label: date.toLocaleDateString('en-RW', { weekday: 'short' }),
+    });
+  }
+  return result;
+}
