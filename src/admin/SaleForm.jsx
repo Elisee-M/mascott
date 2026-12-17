@@ -9,6 +9,8 @@ export default function SaleForm() {
   const [productId, setProductId] = useState('');
   const [variantId, setVariantId] = useState('');
   const [qty, setQty] = useState('1');
+  const [customer, setCustomer] = useState('');
+  const [note, setNote] = useState('');
 
   const product = products.find((item) => item.id === productId) || null;
   const variant = product ? product.variants.find((item) => item.id === variantId) || null : null;
@@ -60,7 +62,24 @@ export default function SaleForm() {
             className={inputClass}
           />
         </Field>
-        {/* sale:customer */}
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Field label="Customer (optional)">
+            <input
+              value={customer}
+              onChange={(event) => setCustomer(event.target.value)}
+              placeholder="Aline"
+              className={inputClass}
+            />
+          </Field>
+          <Field label="Note (optional)">
+            <input
+              value={note}
+              onChange={(event) => setNote(event.target.value)}
+              placeholder="Gift wrap"
+              className={inputClass}
+            />
+          </Field>
+        </div>
         {/* sale:total */}
         {/* sale:actions */}
       </div>
