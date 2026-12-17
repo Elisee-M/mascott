@@ -229,3 +229,8 @@ export function recordRestock({ productId, variantId, qty = 1, unitCost = 0, not
 export function resetDemoData() {
   commit(seedState());
 }
+
+export function isAdminAuthed() {
+  if (typeof window === 'undefined') return false;
+  return window.sessionStorage.getItem(ADMIN_SESSION_KEY) === 'yes';
+}
