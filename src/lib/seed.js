@@ -144,3 +144,16 @@ SEED_PRODUCTS.push({
     ['M', 'Black', 0],
   ]),
 });
+
+SEED_PRODUCTS.push({
+  id: 'p9',
+  name: 'Leather Tote Bag',
+  category: 'Bags',
+  description: 'Roomy leather tote that carries your whole day. Naturally tanned finish.',
+  price: 35000,
+  buyPrice: 12000,
+  images: ['https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=900&q=80'],
+  featured: true,
+  createdAt: '2026-11-18T10:10:00.000Z',
+  variants: variantsFor('p9', [['One Size', 'Brown', 3]]),
+});
