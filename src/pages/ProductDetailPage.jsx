@@ -131,7 +131,17 @@ export default function ProductDetailPage() {
                 ))}
               </div>
             </div>
-            {/* detail:stock */}
+            <div className="flex items-center gap-2 text-sm">
+              <span
+                className={
+                  soldOut || stock === 0
+                    ? 'font-medium text-red-600'
+                    : 'font-medium text-emerald-700'
+                }
+              >
+                {soldOut ? 'Sold out' : stock === 0 ? 'Sold out in this size and color' : stock + ' available'}
+              </span>
+            </div>
           </div>
 
           {/* detail:order */}
