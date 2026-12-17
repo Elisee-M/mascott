@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import WhatsAppButton from '../ui/WhatsAppButton';
+import ProductImage from '../ui/ProductImage';
 
 export default function Hero() {
   return (
@@ -32,7 +33,21 @@ export default function Hero() {
           </div>
           {/* hero:stats */}
         </div>
-        {/* hero:image */}
+        <div className="relative">
+          <div className="absolute -left-4 top-8 hidden h-24 w-24 rounded-full border border-gold/40 sm:block" />
+          <div className="aspect-[4/5] overflow-hidden rounded-[2rem] bg-cream/5">
+            <ProductImage
+              src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=80"
+              alt="MASCOTT Store fashion edit"
+            />
+          </div>
+          <div className="absolute -bottom-5 left-5 rounded-2xl bg-cream px-5 py-4 text-ink shadow-xl">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-gold">
+              WhatsApp us
+            </p>
+            <p className="mt-1 text-sm font-medium">+250 781 175 223</p>
+          </div>
+        </div>
       </div>
     </section>
   );
