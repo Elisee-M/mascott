@@ -33,6 +33,34 @@ export default function HomePage() {
           <ProductGrid products={featured} />
         </div>
       </section>
+      <section className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
+        <div className="grid overflow-hidden rounded-3xl bg-sand md:grid-cols-2">
+          <div className="flex flex-col justify-center px-6 py-10 sm:px-10">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-gold">Our story</p>
+            <h2 className="mt-3 font-display text-3xl sm:text-4xl">
+              Thrift with intention, style with heart.
+            </h2>
+            <p className="mt-4 text-sm leading-relaxed text-ink/60">
+              MASCOTT started with a simple idea: good style should not cost the earth. We mix new
+              pieces with carefully chosen thrift finds, so every rack has something special.
+            </p>
+            <div className="mt-6">
+              <Link
+                to="/about"
+                className="text-sm font-semibold underline decoration-gold decoration-2 underline-offset-4"
+              >
+                Read our story
+              </Link>
+            </div>
+          </div>
+          <div className="min-h-64 bg-ink/5">
+            <ProductImage
+              src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=80"
+              alt="Inside the MASCOTT store"
+            />
+          </div>
+        </div>
+      </section>
       {/* home:sections */}
     </>
   );
