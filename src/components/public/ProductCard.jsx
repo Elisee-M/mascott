@@ -1,0 +1,19 @@
+import { Link } from 'react-router-dom';
+
+export default function ProductCard({ product }) {
+  return (
+    <Link to={'/product/' + product.id} className="group block">
+      <div className="relative aspect-[3/4] overflow-hidden rounded-2xl bg-sand">
+        {/* card:image */}
+        {/* card:badge */}
+      </div>
+      <div className="mt-3 flex items-start justify-between gap-3">
+        <h3 className="text-sm font-medium leading-snug transition group-hover:text-gold">
+          {product.name}
+        </h3>
+        {/* card:price */}
+      </div>
+      {/* card:stock */}
+    </Link>
+  );
+}
