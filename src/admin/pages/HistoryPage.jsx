@@ -121,6 +121,13 @@ export default function HistoryPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-ink/5">
+                {filteredRestocks.length === 0 && (
+                  <tr>
+                    <td colSpan={5} className="py-8 text-center text-sm text-ink/40">
+                      No restocks match this search yet.
+                    </td>
+                  </tr>
+                )}
                 {filteredRestocks.map((restock) => (
                   <tr key={restock.id}>
                     <td className="py-3 pr-3">
