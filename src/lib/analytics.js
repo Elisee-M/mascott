@@ -69,3 +69,15 @@ export function bestSellers(sales, limit = 5) {
     .sort((a, b) => b.units - a.units || b.revenue - a.revenue)
     .slice(0, limit);
 }
+
+export function categoryBreakdown(sales) {
+  const map = new Map();
+  sales.forEach((sale) => {
+    const key = sale.category || 'Other';
+    const entry = map.get(key) || { category: key, revenue: 0, units: 0 };
+    entry.revenue += sale.total;
+    entry.units += sale.qty;
+    map.set(key, entry);
+  });
+  return [...map.values()].sort((a, b) => b.revenue - a.revenue);
+}
