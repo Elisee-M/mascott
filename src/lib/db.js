@@ -185,3 +185,42 @@ export function recordSale({ productId, variantId, qty = 1, customer = '', note 
   commit({ ...state, products, sales: [sale, ...state.sales] });
   return sale;
 }
+
+export function recordRestock({ productId, variantId, qty = 1, unitCost = 0, note = '' }) {
+  const product = getProduct(productId);
+  if (!product) throw new Error('Please choose a product');
+  const variant = product.variants.find((item) => item.id === variantId);
+  if (!variant) throw new Error('Please choose a size and color');
+
+  const quantity = Math.floor(Number(qty));
+  if (!Number.isFinite(quantity) || quantity < 1) throw new Error('Quantity must be at least 1');
+  const cost = toMoney(unitCost);
+
+  const products = state.products.map((item) => {
+    if (item.id !== productId) return item;
+    return {
+      ...item,
+      buyPrice: cost > 0 ? cost : item.buyPrice,
+      variants: item.variants.map((v) =>
+        v.id === variantId ? { ...v, stock: v.stock + quantity } : v,
+      ),
+    };
+  });
+
+  const restock = {
+    id: createId('restock'),
+    productId,
+    variantId,
+    productName: product.name,
+    size: variant.size,
+    color: variant.color,
+    qty: quantity,
+    unitCost: cost,
+    totalCost: cost * quantity,
+    note: note.trim(),
+    createdAt: new Date().toISOString(),
+  };
+
+  commit({ ...state, products, restocks: [restock, ...state.restocks] });
+  return restock;
+}
