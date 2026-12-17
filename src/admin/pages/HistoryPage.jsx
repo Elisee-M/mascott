@@ -3,6 +3,8 @@ import PageHeader from '../PageHeader';
 import { useRestocks, useSales } from '../../hooks/useStore';
 import { cx, formatDateTime, formatRWF } from '../../lib/utils';
 import SearchInput from '../../components/public/SearchInput';
+import StatCard from '../StatCard';
+import { summarizeSales } from '../../lib/analytics';
 
 const tabs = [
   { id: 'sales', label: 'Sales' },
@@ -19,6 +21,9 @@ export default function HistoryPage() {
   const filteredRestocks = restocks.filter(
     (restock) => !term || restock.productName.toLowerCase().includes(term),
   );
+  const salesSummary = summarizeSales(filteredSales);
+  const restockUnits = filteredRestocks.reduce((sum, restock) => sum + restock.qty, 0);
+  const restockCost = filteredRestocks.reduce((sum, restock) => sum + restock.totalCost, 0);
 
   return (
     <div>
@@ -40,6 +45,22 @@ export default function HistoryPage() {
             {item.label}
           </button>
         ))}
+      </div>
+
+      <div className="mt-6 grid gap-3 sm:grid-cols-3">
+        {tab === 'sales' ? (
+          <>
+            <StatCard label="Revenue" value={formatRWF(salesSummary.revenue)} tone="gold" />
+            <StatCard label="Profit" value={formatRWF(salesSummary.profit)} tone="dark" />
+            <StatCard label="Units sold" value={salesSummary.units} />
+          </>
+        ) : (
+          <>
+            <StatCard label="Restocks" value={filteredRestocks.length} />
+            <StatCard label="Units added" value={restockUnits} tone="gold" />
+            <StatCard label="Spent" value={formatRWF(restockCost)} tone="dark" />
+          </>
+        )}
       </div>
 
       <div className="mt-4 max-w-md">
