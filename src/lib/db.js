@@ -44,3 +44,8 @@ export function subscribe(listener) {
 export function getSnapshot() {
   return state;
 }
+
+export function createId(prefix = 'id') {
+  const random = Math.random().toString(36).slice(2, 7);
+  return [prefix, Date.now().toString(36), random].join('-');
+}
