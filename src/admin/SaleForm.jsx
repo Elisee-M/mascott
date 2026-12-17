@@ -8,6 +8,7 @@ export default function SaleForm() {
   const products = useProducts();
   const [productId, setProductId] = useState('');
   const [variantId, setVariantId] = useState('');
+  const [qty, setQty] = useState('1');
 
   const product = products.find((item) => item.id === productId) || null;
   const variant = product ? product.variants.find((item) => item.id === variantId) || null : null;
@@ -49,7 +50,16 @@ export default function SaleForm() {
             ))}
           </select>
         </Field>
-        {/* sale:qty */}
+        <Field label="Quantity" hint={variant ? variant.stock + ' available' : undefined}>
+          <input
+            type="number"
+            min="1"
+            max={variant ? variant.stock : undefined}
+            value={qty}
+            onChange={(event) => setQty(event.target.value)}
+            className={inputClass}
+          />
+        </Field>
         {/* sale:customer */}
         {/* sale:total */}
         {/* sale:actions */}
