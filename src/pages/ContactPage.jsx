@@ -28,6 +28,9 @@ export default function ContactPage() {
     if (form.message.trim().length < 5) {
       nextErrors.message = 'Please write a short message (at least 5 characters).';
     }
+    if (form.message.length > 500) {
+      nextErrors.message = 'Please keep your message under 500 characters.';
+    }
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
     const text = 'Hi MASCOTT Store! My name is ' + form.name.trim() + '. ' + form.message.trim();
