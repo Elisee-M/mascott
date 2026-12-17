@@ -1,1 +1,11 @@
 @import "tailwindcss";
+
+@theme {
+  --color-ink: #111111;
+  --color-gold: #D9963A;
+  --color-gold-soft: #F0D7B4;
+  --color-cream: #FAF7F2;
+  --color-sand: #EFE7DA;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Bodoni Moda", "Playfair Display", Georgia, serif;
+}
