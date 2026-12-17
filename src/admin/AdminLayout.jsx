@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Link, NavLink, Outlet } from 'react-router-dom';
+import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { signOutAdmin } from '../lib/db';
 import Logo from '../components/ui/Logo';
 import { cx } from '../lib/utils';
 
@@ -14,6 +15,12 @@ const navItems = [
 
 export default function AdminLayout() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const navigate = useNavigate();
+
+  function handleSignOut() {
+    signOutAdmin();
+    navigate('/admin/login', { replace: true });
+  }
 
   return (
     <div className="min-h-screen bg-cream text-ink lg:flex">
@@ -42,7 +49,21 @@ export default function AdminLayout() {
             </NavLink>
           ))}
         </nav>
-        {/* sidebar:footer */}
+        <div className="border-t border-cream/10 p-4">
+          <Link
+            to="/"
+            className="block rounded-full border border-cream/15 px-4 py-2 text-center text-xs text-cream/60 transition hover:border-gold hover:text-gold"
+          >
+            View store
+          </Link>
+          <button
+            type="button"
+            onClick={handleSignOut}
+            className="mt-2 w-full rounded-full px-4 py-2 text-xs text-cream/40 transition hover:text-gold"
+          >
+            Sign out
+          </button>
+        </div>
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
