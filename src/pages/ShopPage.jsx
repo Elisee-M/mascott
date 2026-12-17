@@ -18,11 +18,13 @@ export default function ShopPage() {
   }
 
   const term = query.trim().toLowerCase();
-  const filtered = products.filter(
-    (product) =>
+  const filtered = products.filter((product) => {
+    const matchesCategory = category === 'All' || product.category === category;
+    const matchesTerm =
       !term ||
-      [product.name, product.category, product.description].join(' ').toLowerCase().includes(term),
-  );
+      [product.name, product.category, product.description].join(' ').toLowerCase().includes(term);
+    return matchesCategory && matchesTerm;
+  });
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
