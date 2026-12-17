@@ -18,6 +18,11 @@ export default function SalesPage() {
         <SaleForm />
         <section className="rounded-2xl border border-ink/10 bg-white/70 p-5">
           <h2 className="font-display text-xl">Recent sales</h2>
+          {recent.length === 0 ? (
+            <p className="py-8 text-center text-sm text-ink/40">
+              No sales yet - record your first one with the form.
+            </p>
+          ) : (
           <ul className="mt-3 divide-y divide-ink/5">
             {recent.map((sale) => (
               <li key={sale.id} className="flex items-center justify-between gap-3 py-3 text-sm">
@@ -34,6 +39,7 @@ export default function SalesPage() {
               </li>
             ))}
           </ul>
+          )}
         </section>
       </div>
     </div>
