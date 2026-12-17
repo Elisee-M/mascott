@@ -61,7 +61,34 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-      {/* home:sections */}
+      <section className="bg-gold">
+        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-12 sm:px-6 md:flex-row md:items-center md:justify-between">
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-ink/60">
+              Visit the store
+            </p>
+            <h2 className="mt-2 font-display text-3xl text-ink sm:text-4xl">Find us in Kigali.</h2>
+            <p className="mt-2 text-sm text-ink/70">
+              KN 4 Ave, Kigali City Centre · Mon – Sat, 9:00 – 19:00
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <Link
+              to="/contact"
+              className="rounded-full bg-ink px-6 py-3 text-sm font-medium text-cream transition hover:bg-cream hover:text-ink"
+            >
+              Contact us
+            </Link>
+            <WhatsAppButton
+              variant="outline"
+              message="Hi MASCOTT Store!"
+              className="border-ink/30 text-ink hover:bg-ink hover:text-cream"
+            >
+              Chat on WhatsApp
+            </WhatsAppButton>
+          </div>
+        </div>
+      </section>
     </>
   );
 }
