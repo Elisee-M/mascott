@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useProducts } from '../hooks/useStore';
 import Field, { inputClass } from './Field';
 import { variantLabel } from '../lib/catalog';
+import { formatRWF } from '../lib/utils';
 
 export default function RestockForm() {
   const products = useProducts();
@@ -73,8 +74,19 @@ export default function RestockForm() {
             />
           </Field>
         </div>
-        {/* restock:note */}
-        {/* restock:actions */}
+        <Field label="Note (optional)">
+          <input
+            value={note}
+            onChange={(event) => setNote(event.target.value)}
+            placeholder="Supplier delivery"
+            className={inputClass}
+          />
+        </Field>
+        <div className="flex justify-between rounded-xl bg-sand/60 p-4 text-sm">
+          <span className="text-ink/50">Total cost</span>
+          <span className="font-medium">{formatRWF((Number(unitCost) || 0) * (Number(qty) || 0))}</span>
+        </div>
+        {/* restock:submit */}
       </div>
     </form>
   );
