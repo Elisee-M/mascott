@@ -1,5 +1,6 @@
 import { Route, Routes } from 'react-router-dom';
 import PublicLayout from './components/public/PublicLayout';
+import ScrollToTop from './components/ScrollToTop';
 import HomePage from './pages/HomePage';
 import ShopPage from './pages/ShopPage';
 import ProductDetailPage from './pages/ProductDetailPage';
@@ -19,7 +20,9 @@ import ReportsPage from './admin/pages/ReportsPage';
 
 export default function App() {
   return (
-    <Routes>
+    <>
+      <ScrollToTop />
+      <Routes>
       <Route element={<PublicLayout />}>
         <Route index element={<HomePage />} />
         <Route path="shop" element={<ShopPage />} />
@@ -46,6 +49,7 @@ export default function App() {
         <Route path="history" element={<HistoryPage />} />
         <Route path="reports" element={<ReportsPage />} />
       </Route>
-    </Routes>
+      </Routes>
+    </>
   );
 }
