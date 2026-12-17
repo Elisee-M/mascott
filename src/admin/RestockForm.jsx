@@ -53,7 +53,26 @@ export default function RestockForm() {
             ))}
           </select>
         </Field>
-        {/* restock:qty */}
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Field label="Quantity" error={errors.qty}>
+            <input
+              type="number"
+              min="1"
+              value={qty}
+              onChange={(event) => setQty(event.target.value)}
+              className={inputClass}
+            />
+          </Field>
+          <Field label="Unit cost (RWF)" error={errors.unitCost} hint="Buying price per item.">
+            <input
+              type="number"
+              min="0"
+              value={unitCost}
+              onChange={(event) => setUnitCost(event.target.value)}
+              className={inputClass}
+            />
+          </Field>
+        </div>
         {/* restock:note */}
         {/* restock:actions */}
       </div>
