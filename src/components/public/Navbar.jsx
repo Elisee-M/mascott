@@ -52,7 +52,35 @@ export default function Navbar() {
           <span className="text-lg leading-none">{open ? '×' : '☰'}</span>
         </button>
       </div>
-      {/* nav:mobile */}
+      {open && (
+        <div className="border-t border-ink/10 bg-cream px-4 py-4 md:hidden">
+          <nav className="flex flex-col gap-1">
+            {links.map((link) => (
+              <NavLink
+                key={link.to}
+                to={link.to}
+                end={link.to === '/'}
+                onClick={() => setOpen(false)}
+                className={({ isActive }) =>
+                  cx(
+                    'rounded-xl px-3 py-2.5 text-sm transition',
+                    isActive ? 'bg-ink text-cream' : 'text-ink/70 hover:bg-sand',
+                  )
+                }
+              >
+                {link.label}
+              </NavLink>
+            ))}
+            <Link
+              to="/shop"
+              onClick={() => setOpen(false)}
+              className="mt-2 rounded-xl bg-gold px-3 py-2.5 text-center text-sm font-medium text-ink"
+            >
+              Shop the collection
+            </Link>
+          </nav>
+        </div>
+      )}
     </header>
   );
 }
