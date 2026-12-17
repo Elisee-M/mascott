@@ -41,3 +41,11 @@ export function lowStockVariants(products, threshold = LOW_STOCK_THRESHOLD) {
     )
     .sort((a, b) => a.variant.stock - b.variant.stock);
 }
+
+export function salesInRange(sales, days) {
+  if (!days) return sales;
+  const from = new Date();
+  from.setHours(0, 0, 0, 0);
+  from.setDate(from.getDate() - (days - 1));
+  return sales.filter((sale) => new Date(sale.createdAt) >= from);
+}
