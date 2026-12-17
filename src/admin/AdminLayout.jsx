@@ -1,6 +1,16 @@
 import { useState } from 'react';
-import { Link, Outlet } from 'react-router-dom';
+import { Link, NavLink, Outlet } from 'react-router-dom';
 import Logo from '../components/ui/Logo';
+import { cx } from '../lib/utils';
+
+const navItems = [
+  { to: '/admin', label: 'Dashboard', icon: '◈', end: true },
+  { to: '/admin/products', label: 'Products', icon: '▤' },
+  { to: '/admin/sales', label: 'Record sale', icon: '₣' },
+  { to: '/admin/restock', label: 'Restock', icon: '+' },
+  { to: '/admin/history', label: 'History', icon: '◷' },
+  { to: '/admin/reports', label: 'Reports', icon: '◔' },
+];
 
 export default function AdminLayout() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -12,7 +22,26 @@ export default function AdminLayout() {
           <Logo dark />
           <p className="mt-1 text-[10px] uppercase tracking-[0.25em] text-cream/30">Inventory</p>
         </div>
-        {/* sidebar:nav */}
+        <nav className="flex-1 space-y-1 p-4">
+          {navItems.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.end}
+              className={({ isActive }) =>
+                cx(
+                  'flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition',
+                  isActive
+                    ? 'bg-gold text-ink'
+                    : 'text-cream/60 hover:bg-cream/5 hover:text-cream',
+                )
+              }
+            >
+              <span className="w-4 text-center text-xs">{item.icon}</span>
+              {item.label}
+            </NavLink>
+          ))}
+        </nav>
         {/* sidebar:footer */}
       </aside>
 
