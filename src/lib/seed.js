@@ -157,3 +157,16 @@ SEED_PRODUCTS.push({
   createdAt: '2026-11-18T10:10:00.000Z',
   variants: variantsFor('p9', [['One Size', 'Brown', 3]]),
 });
+
+SEED_PRODUCTS.push({
+  id: 'p10',
+  name: 'Mini Crossbody Bag',
+  category: 'Bags',
+  description: 'Compact crossbody with gold hardware. Hands-free and chic.',
+  price: 20000,
+  buyPrice: 7000,
+  images: ['https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=900&q=80'],
+  featured: false,
+  createdAt: '2026-11-20T13:30:00.000Z',
+  variants: variantsFor('p10', [['One Size', 'Black', 2]]),
+});
