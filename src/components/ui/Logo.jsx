@@ -17,7 +17,7 @@ export default function Logo({ dark = false, compact = false }) {
       {!compact && (
         <span
           className={cx(
-            'text-[10px] font-medium uppercase tracking-[0.3em]',
+            'hidden text-[10px] font-medium uppercase tracking-[0.3em] sm:inline',
             dark ? 'text-cream/50' : 'text-ink/40',
           )}
         >
