@@ -5,7 +5,7 @@ import ProductGrid from '../components/public/ProductGrid';
 import EmptyState from '../components/ui/EmptyState';
 import SectionHeading from '../components/ui/SectionHeading';
 import { useProduct, useProducts } from '../hooks/useStore';
-import { availableColors, isSoldOut, stockFor } from '../lib/catalog';
+import { availableColors, colorsForSize, isSoldOut, stockFor } from '../lib/catalog';
 import { formatRWF, whatsappLink } from '../lib/utils';
 
 export default function ProductDetailPage() {
@@ -50,15 +50,16 @@ export default function ProductDetailPage() {
   }
 
   const sizes = [...new Set(product.variants.map((variant) => variant.size))];
-  const colors = availableColors(product);
+  const colors = size ? colorsForSize(product, size) : availableColors(product);
+  const activeColor = colors.includes(color) ? color : colors[0] || '';
   const soldOut = isSoldOut(product);
-  const stock = stockFor(product, size, color);
+  const stock = stockFor(product, size, activeColor);
 
   const message = [
     'Hi MASCOTT Store! I would like to order:',
     product.name,
     size ? 'Size: ' + size : '',
-    color ? 'Color: ' + color : '',
+    activeColor ? 'Color: ' + activeColor : '',
     'Price: ' + formatRWF(product.price),
   ]
     .filter(Boolean)
@@ -123,7 +124,7 @@ export default function ProductDetailPage() {
                     onClick={() => setColor(option)}
                     className={[
                       'rounded-full border px-4 py-2 text-sm transition',
-                      color === option ? 'border-ink bg-ink text-cream' : 'border-ink/15 hover:border-ink',
+                      activeColor === option ? 'border-ink bg-ink text-cream' : 'border-ink/15 hover:border-ink',
                     ].join(' ')}
                   >
                     {option}
