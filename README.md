@@ -21,3 +21,10 @@ No backend: the whole app runs on React with a localStorage data layer, seeded w
 - Sales with automatic stock reduction and overselling protection
 - Restock entries and full history
 - Reports: revenue, profit, margin and best sellers
+
+## Stack
+
+- React 18 + Vite
+- Tailwind CSS v4
+- React Router
+- localStorage data layer (easy to swap for Supabase)
