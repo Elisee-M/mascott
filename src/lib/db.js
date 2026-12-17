@@ -78,3 +78,19 @@ export function normalizeProduct(input) {
     variants,
   };
 }
+
+export function getProducts() {
+  return state.products;
+}
+
+export function getProduct(id) {
+  return state.products.find((product) => product.id === id) || null;
+}
+
+export function getSales() {
+  return state.sales;
+}
+
+export function getRestocks() {
+  return state.restocks;
+}
