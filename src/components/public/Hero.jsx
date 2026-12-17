@@ -16,7 +16,7 @@ export default function Hero() {
           <p className="text-[11px] font-semibold uppercase tracking-[0.35em] text-gold">
             Clothing &amp; Thrift · Kigali
           </p>
-          <h1 className="mt-5 font-display text-5xl leading-[1.02] sm:text-6xl lg:text-7xl">
+          <h1 className="mt-5 font-display text-4xl leading-[1.05] sm:text-6xl lg:text-7xl">
             Because you deserve to look <span className="italic text-gold">fabulous</span>
           </h1>
           <p className="mt-6 max-w-md text-sm leading-relaxed text-cream/60 sm:text-base">
