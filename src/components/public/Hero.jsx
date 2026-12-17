@@ -2,6 +2,12 @@ import { Link } from 'react-router-dom';
 import WhatsAppButton from '../ui/WhatsAppButton';
 import ProductImage from '../ui/ProductImage';
 
+const stats = [
+  { value: '12+', label: 'Curated pieces' },
+  { value: '6', label: 'Categories' },
+  { value: 'Kigali', label: 'Rwanda' },
+];
+
 export default function Hero() {
   return (
     <section className="relative overflow-hidden bg-ink text-cream">
@@ -31,7 +37,14 @@ export default function Hero() {
               Order on WhatsApp
             </WhatsAppButton>
           </div>
-          {/* hero:stats */}
+          <dl className="mt-10 flex flex-wrap gap-x-10 gap-y-4">
+            {stats.map((stat) => (
+              <div key={stat.label}>
+                <dt className="text-[10px] uppercase tracking-[0.25em] text-cream/40">{stat.label}</dt>
+                <dd className="mt-1 font-display text-xl text-cream">{stat.value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
         <div className="relative">
           <div className="absolute -left-4 top-8 hidden h-24 w-24 rounded-full border border-gold/40 sm:block" />
