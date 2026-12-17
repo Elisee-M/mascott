@@ -28,6 +28,8 @@ export default function ReportsPage() {
   const summary = summarizeSales(rangeSales);
   const margin = summary.revenue > 0 ? Math.round((summary.profit / summary.revenue) * 100) : 0;
   const sellers = bestSellers(rangeSales, 5);
+  const categories = categoryBreakdown(rangeSales);
+  const maxCategory = categories.length ? categories[0].revenue : 0;
 
   return (
     <div>
@@ -102,7 +104,28 @@ export default function ReportsPage() {
               </table>
             </div>
           </section>
-          {/* reports:body-inner */}
+          <div className="grid gap-6 lg:grid-cols-2">
+            <section className="rounded-2xl border border-ink/10 bg-white/70 p-5">
+              <h2 className="font-display text-xl">Revenue by category</h2>
+              <ul className="mt-4 space-y-3">
+                {categories.map((item) => (
+                  <li key={item.category}>
+                    <div className="flex justify-between text-sm">
+                      <span>{item.category}</span>
+                      <span className="text-ink/50">{formatRWF(item.revenue)}</span>
+                    </div>
+                    <div className="mt-1 h-2 overflow-hidden rounded-full bg-sand">
+                      <div
+                        className="h-full rounded-full bg-gold"
+                        style={{ width: Math.round((item.revenue / maxCategory) * 100) + '%' }}
+                      />
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </section>
+            {/* reports:chart */}
+          </div>
         </div>
       )}
     </div>
