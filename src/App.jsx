@@ -14,6 +14,7 @@ import ProductsPage from './admin/pages/ProductsPage';
 import ProductFormPage from './admin/pages/ProductFormPage';
 import SalesPage from './admin/pages/SalesPage';
 import RestockPage from './admin/pages/RestockPage';
+import HistoryPage from './admin/pages/HistoryPage';
 
 export default function App() {
   return (
@@ -41,6 +42,7 @@ export default function App() {
         <Route path="products/:id/edit" element={<ProductFormPage mode="edit" />} />
         <Route path="sales" element={<SalesPage />} />
         <Route path="restock" element={<RestockPage />} />
+        <Route path="history" element={<HistoryPage />} />
       </Route>
     </Routes>
   );
