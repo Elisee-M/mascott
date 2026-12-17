@@ -173,7 +173,14 @@ export default function ProductDetailPage() {
         </div>
       </div>
 
-      {/* detail:related */}
+      {related.length > 0 && (
+        <section className="mt-20">
+          <SectionHeading eyebrow="Keep browsing" title="You may also like" />
+          <div className="mt-8">
+            <ProductGrid products={related} />
+          </div>
+        </section>
+      )}
     </div>
   );
 }
