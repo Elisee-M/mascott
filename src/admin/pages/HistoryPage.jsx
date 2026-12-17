@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import PageHeader from '../PageHeader';
 import { useRestocks, useSales } from '../../hooks/useStore';
-import { cx } from '../../lib/utils';
+import { cx, formatDateTime, formatRWF } from '../../lib/utils';
 
 const tabs = [
   { id: 'sales', label: 'Sales' },
@@ -35,7 +35,42 @@ export default function HistoryPage() {
         ))}
       </div>
 
-      {/* history:content */}
+      {tab === 'sales' ? (
+        <section className="mt-6 overflow-hidden rounded-2xl border border-ink/10 bg-white/70 p-5">
+          <h2 className="font-display text-xl">Sales</h2>
+          <div className="mt-3 overflow-x-auto">
+            <table className="w-full min-w-[560px] text-left text-sm">
+              <thead className="border-b border-ink/10 text-[10px] uppercase tracking-[0.2em] text-ink/40">
+                <tr>
+                  <th className="py-2 pr-3 font-medium">Product</th>
+                  <th className="py-2 pr-3 font-medium">Date</th>
+                  <th className="py-2 pr-3 font-medium">Qty</th>
+                  <th className="py-2 pr-3 font-medium">Total</th>
+                  <th className="py-2 font-medium">Profit</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-ink/5">
+                {sales.map((sale) => (
+                  <tr key={sale.id}>
+                    <td className="py-3 pr-3">
+                      <p className="font-medium">{sale.productName}</p>
+                      <p className="text-xs text-ink/40">
+                        {sale.size} · {sale.color}
+                      </p>
+                    </td>
+                    <td className="py-3 pr-3 text-xs text-ink/50">{formatDateTime(sale.createdAt)}</td>
+                    <td className="py-3 pr-3">{sale.qty}</td>
+                    <td className="py-3 pr-3">{formatRWF(sale.total)}</td>
+                    <td className="py-3 text-emerald-700">+{formatRWF(sale.profit)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      ) : (
+        <div />
+      )}
     </div>
   );
 }
