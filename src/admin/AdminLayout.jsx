@@ -85,7 +85,35 @@ export default function AdminLayout() {
           </div>
         </header>
 
-        {/* mobile:nav */}
+        {menuOpen && (
+          <nav className="border-b border-ink/10 bg-ink px-4 py-3 text-cream lg:hidden">
+            <div className="grid grid-cols-2 gap-1">
+              {navItems.map((item) => (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end={item.end}
+                  onClick={() => setMenuOpen(false)}
+                  className={({ isActive }) =>
+                    cx(
+                      'rounded-lg px-3 py-2 text-sm',
+                      isActive ? 'bg-gold text-ink' : 'text-cream/60',
+                    )
+                  }
+                >
+                  {item.label}
+                </NavLink>
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={handleSignOut}
+              className="mt-2 w-full rounded-lg border border-cream/15 px-3 py-2 text-xs text-cream/50"
+            >
+              Sign out
+            </button>
+          </nav>
+        )}
 
         <main className="flex-1 p-4 sm:p-6 lg:p-8">
           <Outlet />
