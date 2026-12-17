@@ -25,3 +25,8 @@ export function summarizeSales(sales) {
     { revenue: 0, cost: 0, profit: 0, units: 0, count: 0 },
   );
 }
+
+export function salesOnDay(sales, date = new Date()) {
+  const day = date.toDateString();
+  return sales.filter((sale) => new Date(sale.createdAt).toDateString() === day);
+}
