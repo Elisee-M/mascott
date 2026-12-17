@@ -90,7 +90,29 @@ export default function ProductDetailPage() {
           <p className="mt-5 text-sm leading-relaxed text-ink/60">{product.description}</p>
 
           <div className="mt-8 space-y-5">
-            {/* detail:size */}
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-ink/50">Size</p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                {sizes.map((option) => {
+                  const optionStock = stockFor(product, option);
+                  return (
+                    <button
+                      key={option}
+                      type="button"
+                      disabled={optionStock === 0}
+                      onClick={() => setSize(option)}
+                      className={[
+                        'rounded-full border px-4 py-2 text-sm transition',
+                        size === option ? 'border-ink bg-ink text-cream' : 'border-ink/15 hover:border-ink',
+                        optionStock === 0 ? 'cursor-not-allowed opacity-40 line-through' : '',
+                      ].join(' ')}
+                    >
+                      {option}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
             {/* detail:color */}
             {/* detail:stock */}
           </div>
