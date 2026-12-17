@@ -1,6 +1,9 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import PageHeader from '../PageHeader';
 import StatCard from '../StatCard';
+import ConfirmDialog from '../ConfirmDialog';
+import { resetDemoData } from '../../lib/db';
 import { useProducts, useSales } from '../../hooks/useStore';
 import { inventoryValue, lowStockVariants, salesOnDay, summarizeSales } from '../../lib/analytics';
 import { formatRWF } from '../../lib/utils';
@@ -14,6 +17,7 @@ export default function DashboardPage() {
   const lowStock = lowStockVariants(products);
   const items = products.reduce((sum, product) => sum + totalStock(product), 0);
   const recent = sales.slice(0, 5);
+  const [resetOpen, setResetOpen] = useState(false);
 
   return (
     <div className="space-y-8">
@@ -124,6 +128,31 @@ export default function DashboardPage() {
           </Link>
         ))}
       </section>
+      <div className="flex flex-col gap-3 rounded-2xl border border-dashed border-ink/15 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <p className="text-sm font-medium">Reset demo data</p>
+          <p className="text-xs text-ink/40">Restore the seeded products, sales and restocks.</p>
+        </div>
+        <button
+          type="button"
+          onClick={() => setResetOpen(true)}
+          className="rounded-full border border-ink/15 px-4 py-2 text-xs font-medium uppercase tracking-wider text-red-600 transition hover:border-red-300 hover:bg-red-50"
+        >
+          Reset
+        </button>
+      </div>
+
+      <ConfirmDialog
+        open={resetOpen}
+        title="Reset demo data?"
+        message="This replaces all products, sales and restocks with the original demo data."
+        confirmLabel="Reset"
+        onCancel={() => setResetOpen(false)}
+        onConfirm={() => {
+          resetDemoData();
+          setResetOpen(false);
+        }}
+      />
     </div>
   );
 }
