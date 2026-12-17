@@ -113,7 +113,24 @@ export default function ProductDetailPage() {
                 })}
               </div>
             </div>
-            {/* detail:color */}
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-ink/50">Color</p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                {colors.map((option) => (
+                  <button
+                    key={option}
+                    type="button"
+                    onClick={() => setColor(option)}
+                    className={[
+                      'rounded-full border px-4 py-2 text-sm transition',
+                      color === option ? 'border-ink bg-ink text-cream' : 'border-ink/15 hover:border-ink',
+                    ].join(' ')}
+                  >
+                    {option}
+                  </button>
+                ))}
+              </div>
+            </div>
             {/* detail:stock */}
           </div>
 
