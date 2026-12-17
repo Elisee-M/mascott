@@ -32,6 +32,18 @@ export default function Footer() {
             ))}
           </ul>
         </div>
+        <div>
+          <h3 className="text-xs font-semibold uppercase tracking-[0.25em] text-gold">Visit us</h3>
+          <ul className="mt-4 space-y-3 text-sm text-cream/60">
+            <li>{BRAND.address}</li>
+            <li>
+              <a className="transition hover:text-gold" href={'tel:' + BRAND.phone.replace(/\s/g, '')}>
+                {BRAND.phone}
+              </a>
+            </li>
+            <li>{BRAND.hours}</li>
+          </ul>
+        </div>
       </div>
     </footer>
   );
