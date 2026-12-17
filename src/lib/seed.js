@@ -44,3 +44,20 @@ SEED_PRODUCTS.push({
     ['32', 'Light Blue', 0],
   ]),
 });
+
+SEED_PRODUCTS.push({
+  id: 'p3',
+  name: 'Oversized Cotton Tee',
+  category: 'Tops',
+  description: 'Boxy oversized tee in soft combed cotton. Throw it on with anything.',
+  price: 12000,
+  buyPrice: 3500,
+  images: ['https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=80'],
+  featured: true,
+  createdAt: '2026-11-06T08:15:00.000Z',
+  variants: variantsFor('p3', [
+    ['S', 'White', 4],
+    ['M', 'White', 3],
+    ['L', 'Black', 2],
+  ]),
+});
