@@ -37,3 +37,9 @@ export function slugify(value = '') {
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
 }
+
+export function whatsappLink(message = '') {
+  const base = 'https://wa.me/' + BRAND.whatsapp;
+  if (!message) return base;
+  return base + '?text=' + encodeURIComponent(message);
+}
