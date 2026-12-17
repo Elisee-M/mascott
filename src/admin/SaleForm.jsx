@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useProducts } from '../hooks/useStore';
 import { formatRWF } from '../lib/utils';
+import { variantLabel } from '../lib/catalog';
 import Field, { inputClass } from './Field';
 
 export default function SaleForm() {
@@ -9,6 +10,7 @@ export default function SaleForm() {
   const [variantId, setVariantId] = useState('');
 
   const product = products.find((item) => item.id === productId) || null;
+  const variant = product ? product.variants.find((item) => item.id === variantId) || null : null;
 
   return (
     <form className="rounded-2xl border border-ink/10 bg-white/70 p-5 sm:p-6">
@@ -32,7 +34,21 @@ export default function SaleForm() {
             ))}
           </select>
         </Field>
-        {/* sale:variant */}
+        <Field label="Size & color" hint={product ? undefined : 'Pick a product first.'}>
+          <select
+            value={variantId}
+            onChange={(event) => setVariantId(event.target.value)}
+            disabled={!product}
+            className={inputClass}
+          >
+            <option value="">Choose a size and color...</option>
+            {(product ? product.variants : []).map((item) => (
+              <option key={item.id} value={item.id} disabled={item.stock === 0}>
+                {variantLabel(item)} · {item.stock === 0 ? 'sold out' : item.stock + ' in stock'}
+              </option>
+            ))}
+          </select>
+        </Field>
         {/* sale:qty */}
         {/* sale:customer */}
         {/* sale:total */}
