@@ -34,7 +34,14 @@ export default function Navbar() {
             </NavLink>
           ))}
         </nav>
-        {/* nav:cta */}
+        <div className="hidden md:block">
+          <Link
+            to="/shop"
+            className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-xs font-medium uppercase tracking-[0.15em] text-cream transition hover:bg-gold hover:text-ink"
+          >
+            Shop Now
+          </Link>
+        </div>
         {/* nav:toggle */}
       </div>
       {/* nav:mobile */}
