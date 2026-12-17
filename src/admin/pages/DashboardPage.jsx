@@ -108,7 +108,22 @@ export default function DashboardPage() {
           </ul>
         </section>
       </div>
-      {/* dashboard:actions */}
+      <section className="grid gap-3 sm:grid-cols-3">
+        {[
+          { to: '/admin/products/new', title: 'Add a product', text: 'Grow the rack with a new piece.' },
+          { to: '/admin/sales', title: 'Record a sale', text: 'Stock updates automatically.' },
+          { to: '/admin/reports', title: 'See reports', text: 'Revenue, profit and best sellers.' },
+        ].map((action) => (
+          <Link
+            key={action.to}
+            to={action.to}
+            className="rounded-2xl border border-ink/10 bg-white/70 p-5 transition hover:border-gold hover:bg-gold/5"
+          >
+            <p className="font-display text-lg">{action.title}</p>
+            <p className="mt-1 text-xs text-ink/45">{action.text}</p>
+          </Link>
+        ))}
+      </section>
     </div>
   );
 }
