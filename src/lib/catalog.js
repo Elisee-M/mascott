@@ -28,3 +28,14 @@ export function stockFor(product, size, color) {
     .filter((v) => (!size || v.size === size) && (!color || v.color === color))
     .reduce((sum, variant) => sum + variant.stock, 0);
 }
+
+export function colorsForSize(product, size) {
+  if (!product) return [];
+  return [
+    ...new Set(
+      product.variants
+        .filter((variant) => (!size || variant.size === size) && variant.stock > 0)
+        .map((variant) => variant.color),
+    ),
+  ];
+}
