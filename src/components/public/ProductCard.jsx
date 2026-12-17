@@ -7,7 +7,7 @@ export default function ProductCard({ product }) {
   const soldOut = isSoldOut(product);
 
   return (
-    <Link to={'/product/' + product.id} className="group block">
+    <Link to={'/product/' + product.id} className="group block transition duration-300 hover:-translate-y-1">
       <div className="relative aspect-[3/4] overflow-hidden rounded-2xl bg-sand">
         <ProductImage
           src={product.images[0]}
