@@ -186,3 +186,19 @@ SEED_PRODUCTS.push({
     ['L', 'Denim', 1],
   ]),
 });
+
+SEED_PRODUCTS.push({
+  id: 'p12',
+  name: 'Vintage Wool Blazer',
+  category: 'Thrift',
+  description: 'Structured wool blazer with a vintage cut. Layer it over everything.',
+  price: 32000,
+  buyPrice: 10000,
+  images: ['https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=80'],
+  featured: false,
+  createdAt: '2026-11-24T15:20:00.000Z',
+  variants: variantsFor('p12', [
+    ['M', 'Beige', 2],
+    ['L', 'Beige', 0],
+  ]),
+});
