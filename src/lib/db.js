@@ -94,3 +94,9 @@ export function getSales() {
 export function getRestocks() {
   return state.restocks;
 }
+
+export function addProduct(input) {
+  const product = normalizeProduct(input);
+  commit({ ...state, products: [product, ...state.products] });
+  return product;
+}
