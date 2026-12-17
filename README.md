@@ -28,3 +28,14 @@ No backend: the whole app runs on React with a localStorage data layer, seeded w
 - Tailwind CSS v4
 - React Router
 - localStorage data layer (easy to swap for Supabase)
+
+## Getting started
+
+Requirements: Node.js 20 or newer.
+
+- Install dependencies: npm install
+- Run the dev server: npm run dev
+- Build for production: npm run build
+- Preview the build: npm run preview
+
+The website is at / and the inventory is at /admin.
