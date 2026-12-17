@@ -27,6 +27,7 @@ export default function ReportsPage() {
   const rangeSales = salesInRange(sales, activeRange.days);
   const summary = summarizeSales(rangeSales);
   const margin = summary.revenue > 0 ? Math.round((summary.profit / summary.revenue) * 100) : 0;
+  const sellers = bestSellers(rangeSales, 5);
 
   return (
     <div>
@@ -74,6 +75,33 @@ export default function ReportsPage() {
             <StatCard label="Units sold" value={summary.units} hint="Across all sizes" />
             <StatCard label="Margin" value={margin + '%'} hint="Profit / revenue" />
           </div>
+          <section className="rounded-2xl border border-ink/10 bg-white/70 p-5">
+            <h2 className="font-display text-xl">Best sellers</h2>
+            <div className="mt-3 overflow-x-auto">
+              <table className="w-full min-w-[420px] text-left text-sm">
+                <thead className="border-b border-ink/10 text-[10px] uppercase tracking-[0.2em] text-ink/40">
+                  <tr>
+                    <th className="py-2 pr-3 font-medium">#</th>
+                    <th className="py-2 pr-3 font-medium">Product</th>
+                    <th className="py-2 pr-3 font-medium">Units</th>
+                    <th className="py-2 pr-3 font-medium">Revenue</th>
+                    <th className="py-2 font-medium">Profit</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-ink/5">
+                  {sellers.map((seller, index) => (
+                    <tr key={seller.productId}>
+                      <td className="py-2.5 pr-3 text-ink/40">{index + 1}</td>
+                      <td className="py-2.5 pr-3 font-medium">{seller.name}</td>
+                      <td className="py-2.5 pr-3">{seller.units}</td>
+                      <td className="py-2.5 pr-3">{formatRWF(seller.revenue)}</td>
+                      <td className="py-2.5 text-emerald-700">{formatRWF(seller.profit)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
           {/* reports:body-inner */}
         </div>
       )}
