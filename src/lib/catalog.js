@@ -11,3 +11,20 @@ export function variantLabel(variant) {
   if (!variant) return '';
   return [variant.size, variant.color].filter(Boolean).join(' · ');
 }
+
+export function availableSizes(product) {
+  if (!product) return [];
+  return [...new Set(product.variants.filter((v) => v.stock > 0).map((v) => v.size))];
+}
+
+export function availableColors(product) {
+  if (!product) return [];
+  return [...new Set(product.variants.map((v) => v.color))];
+}
+
+export function stockFor(product, size, color) {
+  if (!product) return 0;
+  return product.variants
+    .filter((v) => (!size || v.size === size) && (!color || v.color === color))
+    .reduce((sum, variant) => sum + variant.stock, 0);
+}
