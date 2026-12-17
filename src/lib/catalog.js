@@ -6,3 +6,8 @@ export function totalStock(product) {
 export function isSoldOut(product) {
   return totalStock(product) === 0;
 }
+
+export function variantLabel(variant) {
+  if (!variant) return '';
+  return [variant.size, variant.color].filter(Boolean).join(' · ');
+}
