@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import ProductImage from '../ui/ProductImage';
 import { formatRWF } from '../../lib/utils';
-import { isSoldOut } from '../../lib/catalog';
+import { isSoldOut, totalStock } from '../../lib/catalog';
 
 export default function ProductCard({ product }) {
   const soldOut = isSoldOut(product);
@@ -30,7 +30,9 @@ export default function ProductCard({ product }) {
         </h3>
         <p className="whitespace-nowrap text-sm font-semibold">{formatRWF(product.price)}</p>
       </div>
-      {/* card:stock */}
+      <p className="mt-1 text-xs text-ink/50">
+      {soldOut ? 'Currently unavailable' : totalStock(product) + ' in stock'}
+    </p>
     </Link>
   );
 }
