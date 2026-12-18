@@ -17,7 +17,7 @@ export default function HomePage() {
       <CategoryStrip />
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
         <SectionHeading
-          eyebrow="Handpicked in Kigali"
+          eyebrow="Handpicked in Musanze"
           title="New on the rack"
           description="A rotating edit of our favourite pieces - when it is gone, it is gone."
           action={
@@ -67,9 +67,9 @@ export default function HomePage() {
             <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-ink/60">
               Visit the store
             </p>
-            <h2 className="mt-2 font-display text-3xl text-ink sm:text-4xl">Find us in Kigali.</h2>
+            <h2 className="mt-2 font-display text-3xl text-ink sm:text-4xl">Find us in Musanze.</h2>
             <p className="mt-2 text-sm text-ink/70">
-              KN 4 Ave, Kigali City Centre · Mon – Sat, 9:00 – 19:00
+              Musanze City Centre · Mon – Sat, 9:00 – 19:00
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
