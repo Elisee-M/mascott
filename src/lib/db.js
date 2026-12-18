@@ -245,9 +245,6 @@ export function placeOrder({ productId, variantId, customerName, phone, qty = 1,
   if (!Number.isFinite(quantity) || quantity < 1) throw new Error('Quantity must be at least 1');
 
   const variant = product.variants.find((item) => item.id === variantId) || null;
-  if (variant && quantity > variant.stock) {
-    throw new Error('Only ' + variant.stock + ' left for ' + variant.size + ' · ' + variant.color);
-  }
 
   const order = {
     id: createId('order'),

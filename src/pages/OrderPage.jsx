@@ -198,12 +198,11 @@ export default function OrderPage() {
 
             <Field
               label="Quantity"
-              hint={variant ? variant.stock + ' available in this size and color' : undefined}
+              hint={variant ? variant.stock + ' in stock right now' : undefined}
             >
               <input
                 type="number"
                 min="1"
-                max={variant ? variant.stock : undefined}
                 value={qty}
                 onChange={(event) => setQty(event.target.value)}
                 className={inputClass}
