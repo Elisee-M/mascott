@@ -18,7 +18,7 @@ SEED_PRODUCTS.push({
   description: 'Classic 501s with a lived-in wash. Heavyweight denim, straight leg, built to last.',
   price: 28000,
   buyPrice: 9000,
-  images: ['https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=900&q=80'],
+  images: ['/images/products/levis-501-jeans.jpg'],
   featured: true,
   createdAt: '2026-11-02T09:00:00.000Z',
   variants: variantsFor('p1', [
@@ -35,7 +35,7 @@ SEED_PRODUCTS.push({
   description: 'Flattering high-waist jeans in a light wash. A Kigali weekend staple.',
   price: 24000,
   buyPrice: 8000,
-  images: ['https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=900&q=80'],
+  images: ['/images/products/mom-jeans.jpg'],
   featured: false,
   createdAt: '2026-11-04T10:30:00.000Z',
   variants: variantsFor('p2', [
@@ -52,7 +52,7 @@ SEED_PRODUCTS.push({
   description: 'Boxy oversized tee in soft combed cotton. Throw it on with anything.',
   price: 12000,
   buyPrice: 3500,
-  images: ['https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=80'],
+  images: ['/images/products/oversized-tee.jpg'],
   featured: true,
   createdAt: '2026-11-06T08:15:00.000Z',
   variants: variantsFor('p3', [
@@ -69,7 +69,7 @@ SEED_PRODUCTS.push({
   description: 'Silky blouse with a relaxed drape. Dress it up or keep it easy.',
   price: 18000,
   buyPrice: 6000,
-  images: ['https://images.unsplash.com/photo-1564257631407-4deb1f99d992?auto=format&fit=crop&w=900&q=80'],
+  images: ['/images/products/silk-blouse.jpg'],
   featured: false,
   createdAt: '2026-11-08T11:45:00.000Z',
   variants: variantsFor('p4', [
@@ -85,7 +85,7 @@ SEED_PRODUCTS.push({
   description: 'Handpicked Ankara shirt with a bold print. Each piece is one of a kind.',
   price: 22000,
   buyPrice: 7000,
-  images: ['https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=900&q=80'],
+  images: ['/images/products/ankara-shirt.jpg'],
   featured: false,
   createdAt: '2026-11-10T09:20:00.000Z',
   variants: variantsFor('p5', [
@@ -102,7 +102,7 @@ SEED_PRODUCTS.push({
   description: 'Crisp Oxford shirt, perfect for work or a smart-casual look.',
   price: 16000,
   buyPrice: 5000,
-  images: ['https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=900&q=80'],
+  images: ['/images/products/oxford-shirt.jpg'],
   featured: false,
   createdAt: '2026-11-12T14:05:00.000Z',
   variants: variantsFor('p6', [
@@ -119,7 +119,7 @@ SEED_PRODUCTS.push({
   description: 'Breezy floral dress for sunny days and long lunches.',
   price: 26000,
   buyPrice: 8500,
-  images: ['https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=900&q=80'],
+  images: ['/images/products/floral-dress.jpg'],
   featured: true,
   createdAt: '2026-11-14T12:00:00.000Z',
   variants: variantsFor('p7', [
@@ -136,7 +136,7 @@ SEED_PRODUCTS.push({
   description: 'Bias-cut satin slip dress in timeless black. Minimal and elegant.',
   price: 30000,
   buyPrice: 10000,
-  images: ['https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=900&q=80'],
+  images: ['/images/products/satin-slip-dress.jpg'],
   featured: false,
   createdAt: '2026-11-16T16:40:00.000Z',
   variants: variantsFor('p8', [
@@ -152,7 +152,7 @@ SEED_PRODUCTS.push({
   description: 'Roomy leather tote that carries your whole day. Naturally tanned finish.',
   price: 35000,
   buyPrice: 12000,
-  images: ['https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=900&q=80'],
+  images: ['/images/products/leather-tote.jpg'],
   featured: true,
   createdAt: '2026-11-18T10:10:00.000Z',
   variants: variantsFor('p9', [['One Size', 'Brown', 3]]),
@@ -165,7 +165,7 @@ SEED_PRODUCTS.push({
   description: 'Compact crossbody with gold hardware. Hands-free and chic.',
   price: 20000,
   buyPrice: 7000,
-  images: ['https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=900&q=80'],
+  images: ['/images/products/crossbody-bag.jpg'],
   featured: false,
   createdAt: '2026-11-20T13:30:00.000Z',
   variants: variantsFor('p10', [['One Size', 'Black', 2]]),
@@ -178,7 +178,7 @@ SEED_PRODUCTS.push({
   description: 'Broken-in denim jacket sourced from our thrift rack. One of a kind.',
   price: 25000,
   buyPrice: 8000,
-  images: ['https://images.unsplash.com/photo-1551537482-f2075a1d41f2?auto=format&fit=crop&w=900&q=80'],
+  images: ['/images/products/denim-jacket.jpg'],
   featured: true,
   createdAt: '2026-11-22T09:50:00.000Z',
   variants: variantsFor('p11', [
@@ -194,7 +194,7 @@ SEED_PRODUCTS.push({
   description: 'Structured wool blazer with a vintage cut. Layer it over everything.',
   price: 32000,
   buyPrice: 10000,
-  images: ['https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=80'],
+  images: ['/images/products/wool-blazer.jpg'],
   featured: false,
   createdAt: '2026-11-24T15:20:00.000Z',
   variants: variantsFor('p12', [
