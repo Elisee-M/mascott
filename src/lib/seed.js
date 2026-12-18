@@ -30,9 +30,9 @@ SEED_PRODUCTS.push({
 
 SEED_PRODUCTS.push({
   id: 'p2',
-  name: 'High-Waist Mom Jeans',
+  name: 'Patched Boyfriend Jeans',
   category: 'Jeans',
-  description: 'Flattering high-waist jeans in a light wash. A Kigali weekend staple.',
+  description: 'Relaxed distressed denim with patches and a lived-in feel. The perfect off-duty jean.',
   price: 24000,
   buyPrice: 8000,
   images: ['/images/products/mom-jeans.jpg'],
@@ -64,25 +64,25 @@ SEED_PRODUCTS.push({
 
 SEED_PRODUCTS.push({
   id: 'p4',
-  name: 'Silk-Blend Blouse',
+  name: 'Embroidered Cotton Blouse',
   category: 'Tops',
-  description: 'Silky blouse with a relaxed drape. Dress it up or keep it easy.',
+  description: 'Crisp white blouse with delicate floral embroidery. Tuck it, tie it, love it.',
   price: 18000,
   buyPrice: 6000,
   images: ['/images/products/silk-blouse.jpg'],
   featured: false,
   createdAt: '2026-11-08T11:45:00.000Z',
   variants: variantsFor('p4', [
-    ['S', 'Cream', 1],
-    ['M', 'Cream', 0],
+    ['S', 'White', 1],
+    ['M', 'White', 0],
   ]),
 });
 
 SEED_PRODUCTS.push({
   id: 'p5',
-  name: 'Ankara Print Shirt',
+  name: 'Heart Print Chambray Shirt',
   category: 'Shirts',
-  description: 'Handpicked Ankara shirt with a bold print. Each piece is one of a kind.',
+  description: 'Lightweight chambray shirt with an all-over heart print. Easy to dress up or down.',
   price: 22000,
   buyPrice: 7000,
   images: ['/images/products/ankara-shirt.jpg'],
@@ -114,48 +114,48 @@ SEED_PRODUCTS.push({
 
 SEED_PRODUCTS.push({
   id: 'p7',
-  name: 'Floral Summer Dress',
+  name: 'Crimson Evening Gown',
   category: 'Dresses',
-  description: 'Breezy floral dress for sunny days and long lunches.',
+  description: 'Statement red gown with a full skirt. Made for the nights you want to remember.',
   price: 26000,
   buyPrice: 8500,
   images: ['/images/products/floral-dress.jpg'],
   featured: true,
   createdAt: '2026-11-14T12:00:00.000Z',
   variants: variantsFor('p7', [
-    ['S', 'Multi', 2],
-    ['M', 'Multi', 3],
-    ['L', 'Multi', 1],
+    ['S', 'Red', 2],
+    ['M', 'Red', 3],
+    ['L', 'Red', 1],
   ]),
 });
 
 SEED_PRODUCTS.push({
   id: 'p8',
-  name: 'Satin Slip Dress',
+  name: 'Plum Off-Shoulder Dress',
   category: 'Dresses',
-  description: 'Bias-cut satin slip dress in timeless black. Minimal and elegant.',
+  description: 'Figure-hugging satin dress in rich plum. Elegant, minimal, unforgettable.',
   price: 30000,
   buyPrice: 10000,
   images: ['/images/products/satin-slip-dress.jpg'],
   featured: false,
   createdAt: '2026-11-16T16:40:00.000Z',
   variants: variantsFor('p8', [
-    ['S', 'Black', 0],
-    ['M', 'Black', 0],
+    ['S', 'Plum', 0],
+    ['M', 'Plum', 0],
   ]),
 });
 
 SEED_PRODUCTS.push({
   id: 'p9',
-  name: 'Leather Tote Bag',
+  name: 'Quilted Chain Bag',
   category: 'Bags',
-  description: 'Roomy leather tote that carries your whole day. Naturally tanned finish.',
+  description: 'Black quilted leather bag with a gold chain strap. Day to night, effortlessly.',
   price: 35000,
   buyPrice: 12000,
   images: ['/images/products/leather-tote.jpg'],
   featured: true,
   createdAt: '2026-11-18T10:10:00.000Z',
-  variants: variantsFor('p9', [['One Size', 'Brown', 3]]),
+  variants: variantsFor('p9', [['One Size', 'Black', 3]]),
 });
 
 SEED_PRODUCTS.push({
@@ -168,7 +168,7 @@ SEED_PRODUCTS.push({
   images: ['/images/products/crossbody-bag.jpg'],
   featured: false,
   createdAt: '2026-11-20T13:30:00.000Z',
-  variants: variantsFor('p10', [['One Size', 'Black', 2]]),
+  variants: variantsFor('p10', [['One Size', 'Taupe', 2]]),
 });
 
 SEED_PRODUCTS.push({
@@ -189,17 +189,17 @@ SEED_PRODUCTS.push({
 
 SEED_PRODUCTS.push({
   id: 'p12',
-  name: 'Vintage Wool Blazer',
+  name: 'Vintage Bomber Jacket',
   category: 'Thrift',
-  description: 'Structured wool blazer with a vintage cut. Layer it over everything.',
+  description: 'Soft vintage bomber with a warm rust tone. Layer it over everything.',
   price: 32000,
   buyPrice: 10000,
   images: ['/images/products/wool-blazer.jpg'],
   featured: false,
   createdAt: '2026-11-24T15:20:00.000Z',
   variants: variantsFor('p12', [
-    ['M', 'Beige', 2],
-    ['L', 'Beige', 0],
+    ['M', 'Brown', 2],
+    ['L', 'Brown', 0],
   ]),
 });
 
