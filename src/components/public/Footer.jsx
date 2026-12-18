@@ -12,7 +12,7 @@ export default function Footer() {
             {BRAND.tagline}.
           </p>
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-cream/50">
-            Curated clothing, thrift finds and accessories in the heart of Kigali, Rwanda.
+            Curated clothing, thrift finds and accessories in the heart of Musanze, Rwanda.
           </p>
         </div>
         <div>
@@ -48,7 +48,7 @@ export default function Footer() {
       <div className="border-t border-cream/10">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-5 text-xs text-cream/40 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <p>
-            © {new Date().getFullYear()} {BRAND.name}. Kigali, Rwanda.
+            © {new Date().getFullYear()} {BRAND.name}. Musanze, Rwanda.
           </p>
           <div className="flex items-center gap-4">
             <Link to="/admin" className="transition hover:text-gold">
