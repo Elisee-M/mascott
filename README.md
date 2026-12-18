@@ -12,6 +12,7 @@ No backend: the whole app runs on React with a localStorage data layer, seeded w
 - Hero, category strip and featured pieces
 - Searchable, filterable product grid
 - Product details with sizes, colors, availability and WhatsApp ordering
+- Order requests from any product with a short form
 - About and contact pages, fully responsive
 
 ### Inventory (admin)
@@ -19,6 +20,7 @@ No backend: the whole app runs on React with a localStorage data layer, seeded w
 - Dashboard with stock value, today's sales and low-stock alerts
 - Product management with image compression and per-size/color stock
 - Sales with automatic stock reduction and overselling protection
+- Orders page for customer requests (call, mark done, delete)
 - Restock entries and full history
 - Reports: revenue, profit, margin and best sellers
 
