@@ -32,7 +32,7 @@ export default function AboutPage() {
       <section className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 md:items-center">
         <div className="aspect-[4/5] overflow-hidden rounded-3xl bg-sand">
           <ProductImage
-            src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=80"
+            src="/images/about-store.jpg"
             alt="Inside MASCOTT Store"
           />
         </div>
