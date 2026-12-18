@@ -1,10 +1,15 @@
 import { Link } from 'react-router-dom';
 
-export default function Logo() {
+const logos = {
+  light: '/brand/mascott-logo.svg',
+  dark: '/brand/mascott-logo-dark.svg',
+};
+
+export default function Logo({ dark = false }) {
   return (
     <Link to="/" className="inline-flex items-center" aria-label="MASCOTT Store home">
       <img
-        src="/brand/mascott-logo.svg"
+        src={dark ? logos.dark : logos.light}
         alt="MASCOTT Store"
         className="h-9 w-auto object-contain sm:h-10"
       />
