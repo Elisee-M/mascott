@@ -15,6 +15,7 @@ import DashboardPage from './admin/pages/DashboardPage';
 import ProductsPage from './admin/pages/ProductsPage';
 import ProductFormPage from './admin/pages/ProductFormPage';
 import SalesPage from './admin/pages/SalesPage';
+import OrdersPage from './admin/pages/OrdersPage';
 import RestockPage from './admin/pages/RestockPage';
 import HistoryPage from './admin/pages/HistoryPage';
 import ReportsPage from './admin/pages/ReportsPage';
@@ -47,6 +48,7 @@ export default function App() {
         <Route path="products/new" element={<ProductFormPage mode="new" />} />
         <Route path="products/:id/edit" element={<ProductFormPage mode="edit" />} />
         <Route path="sales" element={<SalesPage />} />
+        <Route path="orders" element={<OrdersPage />} />
         <Route path="restock" element={<RestockPage />} />
         <Route path="history" element={<HistoryPage />} />
         <Route path="reports" element={<ReportsPage />} />
