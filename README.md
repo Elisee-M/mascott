@@ -1,6 +1,6 @@
 # MASCOTT Store
 
-A demo storefront and stock inventory for **MASCOTT Store**, a clothing and thrift shop in Kigali, Rwanda.
+A demo storefront and stock inventory for **MASCOTT Store**, a clothing and thrift shop in Musanze, Rwanda.
 
 > Because you deserve to look fabulous.
 
@@ -72,6 +72,6 @@ To move to Supabase:
 
 - Colors: ink #111111, gold #D9963A, cream #FAF7F2
 - WhatsApp / Phone: +250 781 175 223
-- Location: Kigali, Rwanda
+- Location: Musanze, Rwanda
 
 Built as a demo. All prices are in Rwandan francs (RWF).
