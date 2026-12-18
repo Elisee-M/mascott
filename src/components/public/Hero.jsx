@@ -47,7 +47,6 @@ export default function Hero() {
           </dl>
         </div>
         <div className="relative">
-          <div className="absolute -left-4 top-8 hidden h-24 w-24 rounded-full border border-gold/40 sm:block" />
           <div className="aspect-[4/5] overflow-hidden rounded-[2rem] bg-cream/5">
             <ProductImage
               src="/images/hero.jpg"
