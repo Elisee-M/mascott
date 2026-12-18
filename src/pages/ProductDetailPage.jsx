@@ -146,11 +146,17 @@ export default function ProductDetailPage() {
           </div>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <Link
+            to={'/order/' + product.id}
+            className="inline-flex items-center justify-center rounded-full bg-ink px-6 py-3 text-sm font-medium text-cream transition hover:bg-gold hover:text-ink"
+          >
+            Order
+          </Link>
           {soldOut || stock === 0 ? (
             <button
               type="button"
               disabled
-              className="inline-flex cursor-not-allowed items-center justify-center rounded-full bg-ink/20 px-6 py-3 text-sm font-medium text-ink/50"
+              className="inline-flex cursor-not-allowed items-center justify-center rounded-full border border-ink/10 px-6 py-3 text-sm font-medium text-ink/40"
             >
               Sold Out
             </button>
@@ -159,7 +165,7 @@ export default function ProductDetailPage() {
               href={whatsappLink(message)}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-medium text-cream transition hover:bg-gold hover:text-ink"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-ink/15 px-6 py-3 text-sm font-medium transition hover:border-ink"
             >
               Order on WhatsApp
             </a>
