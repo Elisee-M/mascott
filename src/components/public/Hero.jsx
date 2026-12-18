@@ -50,7 +50,7 @@ export default function Hero() {
           <div className="absolute -left-4 top-8 hidden h-24 w-24 rounded-full border border-gold/40 sm:block" />
           <div className="aspect-[4/5] overflow-hidden rounded-[2rem] bg-cream/5">
             <ProductImage
-              src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=80"
+              src="/images/hero.jpg"
               alt="MASCOTT Store fashion edit"
             />
           </div>
