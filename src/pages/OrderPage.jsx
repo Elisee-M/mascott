@@ -32,7 +32,7 @@ export default function OrderPage() {
 
   useEffect(() => {
     if (!product) return;
-    const first = product.variants.find((variant) => variant.stock > 0) || product.variants[0];
+    const first = product.variants.find((variant) => variant.stock > 0);
     setVariantId(first ? first.id : '');
   }, [product?.id]);
 
