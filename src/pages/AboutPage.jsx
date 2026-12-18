@@ -12,7 +12,7 @@ const values = [
     text: 'Clear pricing, no surprises. What you see is what you pay.',
   },
   {
-    title: 'Kigali at heart',
+    title: 'Musanze at heart',
     text: 'We are a neighbourhood store, proud to dress our city.',
   },
 ];
@@ -24,7 +24,7 @@ export default function AboutPage() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <p className="text-[11px] font-semibold uppercase tracking-[0.35em] text-gold">Our story</p>
           <h1 className="mt-4 max-w-3xl font-display text-4xl leading-tight sm:text-6xl">
-            Good style, honestly priced, right here in Kigali.
+            Good style, honestly priced, right here in Musanze.
           </h1>
         </div>
       </section>
@@ -39,7 +39,7 @@ export default function AboutPage() {
         <div>
           <SectionHeading eyebrow="Since day one" title="Because you deserve to look fabulous" />
           <p className="mt-5 text-sm leading-relaxed text-ink/60">
-            MASCOTT Store is a clothing and thrift shop in the heart of Kigali. We mix fresh pieces
+            MASCOTT Store is a clothing and thrift shop in the heart of Musanze. We mix fresh pieces
             with hand-picked second-hand treasures, so you can build a wardrobe that feels like you -
             without stretching your budget.
           </p>
