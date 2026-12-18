@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "MASCOTT Store - demo website and stock inventory for a clothing & thrift shop in Kigali, Rwanda",
+  "description": "MASCOTT Store - demo website and stock inventory for a clothing & thrift shop in Musanze, Rwanda",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
