@@ -18,6 +18,7 @@ function readState() {
       products: parsed.products,
       sales: Array.isArray(parsed.sales) ? parsed.sales : [],
       restocks: Array.isArray(parsed.restocks) ? parsed.restocks : [],
+      orders: Array.isArray(parsed.orders) ? parsed.orders : [],
     };
   } catch (error) {
     console.warn('MASCOTT: could not read saved data, starting from seed.', error);
@@ -94,6 +95,10 @@ export function getSales() {
 
 export function getRestocks() {
   return state.restocks;
+}
+
+export function getOrders() {
+  return state.orders;
 }
 
 export function addProduct(input) {
@@ -224,6 +229,55 @@ export function recordRestock({ productId, variantId, qty = 1, unitCost = 0, not
 
   commit({ ...state, products, restocks: [restock, ...state.restocks] });
   return restock;
+}
+
+export function placeOrder({ productId, variantId, customerName, phone, qty = 1, note = '' }) {
+  const product = getProduct(productId);
+  if (!product) throw new Error('Please choose a product');
+
+  const name = String(customerName || '').trim();
+  if (!name) throw new Error('Please enter your name');
+
+  const contact = String(phone || '').trim();
+  if (!contact) throw new Error('Please enter your phone number');
+
+  const quantity = Math.floor(Number(qty));
+  if (!Number.isFinite(quantity) || quantity < 1) throw new Error('Quantity must be at least 1');
+
+  const variant = product.variants.find((item) => item.id === variantId) || null;
+  if (variant && quantity > variant.stock) {
+    throw new Error('Only ' + variant.stock + ' left for ' + variant.size + ' · ' + variant.color);
+  }
+
+  const order = {
+    id: createId('order'),
+    productId,
+    variantId: variant ? variant.id : '',
+    productName: product.name,
+    category: product.category,
+    size: variant ? variant.size : '',
+    color: variant ? variant.color : '',
+    qty: quantity,
+    unitPrice: product.price,
+    total: product.price * quantity,
+    customerName: name,
+    phone: contact,
+    note: String(note || '').trim(),
+    status: 'new',
+    createdAt: new Date().toISOString(),
+  };
+
+  commit({ ...state, orders: [order, ...state.orders] });
+  return order;
+}
+
+export function setOrderStatus(id, status) {
+  const orders = state.orders.map((order) => (order.id === id ? { ...order, status } : order));
+  commit({ ...state, orders });
+}
+
+export function deleteOrder(id) {
+  commit({ ...state, orders: state.orders.filter((order) => order.id !== id) });
 }
 
 export function resetDemoData() {

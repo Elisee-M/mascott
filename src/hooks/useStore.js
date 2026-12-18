@@ -17,6 +17,10 @@ export function useRestocks() {
   return useStore().restocks;
 }
 
+export function useOrders() {
+  return useStore().orders;
+}
+
 export function useProduct(id) {
   const products = useProducts();
   return products.find((product) => product.id === id) || null;

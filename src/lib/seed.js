@@ -336,5 +336,5 @@ export function seedState() {
     },
   ];
 
-  return { version: 1, products, sales, restocks };
+  return { version: 1, products, sales, restocks, orders: [] };
 }
