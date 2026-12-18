@@ -7,6 +7,7 @@ import { cx } from '../lib/utils';
 const navItems = [
   { to: '/admin', label: 'Dashboard', icon: '◈', end: true },
   { to: '/admin/products', label: 'Products', icon: '▤' },
+  { to: '/admin/orders', label: 'Orders', icon: '✦' },
   { to: '/admin/sales', label: 'Record sale', icon: '₣' },
   { to: '/admin/restock', label: 'Restock', icon: '+' },
   { to: '/admin/history', label: 'History', icon: '◷' },
