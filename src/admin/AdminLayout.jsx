@@ -20,7 +20,7 @@ export default function AdminLayout() {
 
   function handleSignOut() {
     signOutAdmin();
-    navigate('/admin/login', { replace: true });
+    navigate('/', { replace: true });
   }
 
   return (
