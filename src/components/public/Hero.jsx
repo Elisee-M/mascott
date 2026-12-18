@@ -5,7 +5,7 @@ import ProductImage from '../ui/ProductImage';
 const stats = [
   { value: '12+', label: 'Curated pieces' },
   { value: '6', label: 'Categories' },
-  { value: 'Kigali', label: 'Rwanda' },
+  { value: 'Musanze', label: 'Rwanda' },
 ];
 
 export default function Hero() {
@@ -14,7 +14,7 @@ export default function Hero() {
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 md:grid-cols-2 md:py-24">
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-[0.35em] text-gold">
-            Clothing &amp; Thrift · Kigali
+            Clothing &amp; Thrift · Musanze
           </p>
           <h1 className="mt-5 font-display text-4xl leading-[1.05] sm:text-6xl lg:text-7xl">
             Because you deserve to look <span className="italic text-gold">fabulous</span>
