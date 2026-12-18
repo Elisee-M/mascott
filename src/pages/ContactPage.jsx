@@ -42,7 +42,7 @@ export default function ContactPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-16">
       <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-gold">Say hello</p>
-      <h1 className="mt-3 font-display text-4xl sm:text-5xl">Come see us in Kigali.</h1>
+      <h1 className="mt-3 font-display text-4xl sm:text-5xl">Come see us in Musanze.</h1>
 
       <div className="mt-10 grid gap-8 md:grid-cols-2">
         <div className="space-y-4">
