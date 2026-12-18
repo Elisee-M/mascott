@@ -5,9 +5,9 @@ export const BRAND = {
   phone: '+250 781 175 223',
   whatsapp: '250781175223',
   email: 'hello@mascott.store',
-  city: 'Kigali',
+  city: 'Musanze',
   country: 'Rwanda',
-  address: 'Kigali City Centre, KN 4 Ave, Kigali',
+  address: 'Musanze City Centre, Northern Province',
   hours: 'Monday – Saturday · 9:00 – 19:00',
 };
 
