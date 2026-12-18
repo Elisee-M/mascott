@@ -56,6 +56,6 @@ export const PLACEHOLDER_IMAGE =
       '<circle cx="400" cy="430" r="150" fill="none" stroke="#D9963A" stroke-width="2"/>' +
       '<text x="400" y="455" text-anchor="middle" font-family="Georgia, serif" font-size="80" fill="#D9963A">M</text>' +
       '<text x="400" y="640" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="28" letter-spacing="10" fill="#FAF7F2">MASCOTT</text>' +
-      '<text x="400" y="690" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="16" letter-spacing="6" fill="#D9963A">KIGALI</text>' +
+      '<text x="400" y="690" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="16" letter-spacing="6" fill="#D9963A">MUSANZE</text>' +
     '</svg>',
   );
